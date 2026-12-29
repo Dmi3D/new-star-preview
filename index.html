@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>New Star</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="New Star">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+/* New Star tokens: blue and red come from the logo. Stage colours keep Oleksandr's meaning. */
+:root{color-scheme:light;--blue:#1d6ab4;--deep:#155285;--red:#d21222;--ink:#0b2540;--soft:#51637a;--line:#d9e1ea;--band:#f0f3f7;--tint:#e8f1fa;--go:var(--blue);--ok:#0a7138;--bad:#b3141b;--s0:#5b6675;--s1:#c2500a;--s2:#b01e72;--s3:#0a7138;--r:10px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:left;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.985)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}
+h1{letter-spacing:-.025em;font-size:28px;line-height:1.12;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+svg{display:block}
+.s0{--c:var(--s0)}.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}.site{--c:var(--ink)}
+/* stage and phone */
+#stage{height:100%;display:flex;flex-direction:column}
+#strip{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--deep);color:#fff;font-size:14px;padding:0 6px 0 16px;min-height:44px}
+#strip button{min-height:44px;padding:0 10px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#phone{position:relative;flex:1;min-height:0;width:100%;background:#fff;display:flex;flex-direction:column;overflow:hidden;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+#sbar,#home{display:none}
+#screen{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-top:var(--top);padding-bottom:24px;scrollbar-width:none}
+#screen::-webkit-scrollbar{display:none}
+#foot{flex:none;border-top:1px solid var(--line);background:#fff;padding-bottom:var(--bot)}
+#foot:empty{display:none}
+#side{display:none}
+@media(min-width:600px){
+ body{background:#123f6b}
+ #stage{align-items:center;justify-content:center;gap:10px}
+ #strip{background:none;width:402px;padding:0 4px}
+ #phone{flex:none;width:402px;height:874px;border-radius:62px;--top:62px;--bot:28px;box-shadow:0 0 0 3px #2b3036,0 0 0 11px #0a0c0f,0 0 0 13px #59616b,0 30px 70px #04152b99}
+ #sbar{display:flex;position:absolute;z-index:9;inset:0 0 auto;height:62px;align-items:center;justify-content:space-between;padding:6px 34px 0 50px;font-weight:700;font-size:17px;pointer-events:none}
+ #sbar::before{content:"";position:absolute;left:50%;top:14px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000}
+ #sbar svg{width:78px}
+ #phone:has(#cam) #sbar{color:#fff}
+ /* keeps the clock readable while a screen scrolls under it */
+ #screen::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:62px;background:linear-gradient(var(--hd,#fff) 80%,transparent)}
+ #screen:has(.hero)::before{display:none}
+ #phone:has(.hero) #sbar{color:#fff}#phone:has(.shade) #sbar{color:#fff}
+ #home{display:block;position:absolute;z-index:9;left:50%;bottom:8px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:var(--ink);pointer-events:none}
+ #phone:has(#cam) #home{background:#fff}
+}
+@media(min-width:960px){
+ #stage{flex-direction:row;gap:72px}#strip{display:none}
+ #side{display:none}#side h2{font-size:24px}#side .meta{color:#c5d8ea}
+}
+/* start */
+.hero{margin-top:calc(var(--top)*-1);background:var(--blue)}.hero{overflow:hidden}.hero svg{width:100%;height:auto}@media(max-width:599px){.hero svg{margin-top:-52px}main:has(.logo){gap:10px}.logo{width:120px;margin-bottom:8px}.who{min-height:74px}}
+.logo{width:150px;height:auto;display:block;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #0b254014}
+.who>i{flex:none;width:52px;height:52px;border-radius:12px;background:var(--tint);color:var(--blue);display:grid;place-items:center}.who>i svg{width:28px}
+.who span{flex:1;color:var(--soft);font-size:15px}.who b{display:block;font-size:18px;color:var(--ink)}
+.who::after,.row:not(.one)::after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+/* headers */
+header{padding:2px 16px 14px;background:#fff}
+header p{color:var(--soft);margin-top:3px}
+header .num{font-size:34px;line-height:1.05}header .num.sub{font-size:28px}
+header .addr{font-size:18px;font-weight:600;color:var(--ink);margin-top:5px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.top button{min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-left:-6px;color:var(--blue)}
+.top button+button{margin:0}.top u,.h u,.nb u{text-decoration:none;color:var(--blue);font-weight:600}
+.top svg{width:24px}
+.hello{display:flex;align-items:center;gap:12px;padding-top:10px}.hello div{flex:1}.hello p{margin:0 0 2px;font-size:15px}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--p);font-weight:800;font-size:19px;display:grid;place-items:center;text-align:center}
+.pill{display:inline-flex;align-items:center;background:var(--c);color:#fff;font-weight:700;font-size:14px;border-radius:7px;padding:4px 10px;margin:2px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:14px}
+.steps span{border-top:5px solid var(--line);padding-top:6px;font-size:13px;line-height:1.2;color:var(--soft)}
+.steps span:first-child{border-radius:3px 0 0 3px}.steps .on{border-color:var(--c);font-weight:700;color:var(--ink)}
+.jt{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;background:#fff}
+.jt button{min-height:48px;text-align:center;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}.jt [aria-pressed=true]{color:var(--ink);border-color:var(--blue);font-weight:700}
+main{padding:12px 16px 0;display:grid;gap:14px}
+.sec{margin:0 -16px;padding:16px 16px 2px;border-top:8px solid var(--band);display:grid;gap:10px}
+/* buttons */
+.act{padding:10px 16px;display:grid;gap:10px}
+.act.tri{grid-template-columns:1fr 1fr 1.3fr;gap:8px}.act.tri .big{padding:6px;gap:7px;font-size:16px}.act.tri svg{width:22px}
+.act.tri .big:not(.green){background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border-radius:var(--r);background:var(--blue);color:#fff;font-weight:700;font-size:17px;padding:8px 14px;text-align:center;line-height:1.15;text-decoration:none}
+.big svg{width:23px;flex:none}
+.line{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--line)}
+.green,.big.ok{background:var(--ok)}.big.red{background:var(--bad)}
+.link{font-size:16px;color:var(--blue);font-weight:600;min-height:44px;text-align:center}
+.del{color:var(--bad);font-weight:700;min-height:52px;text-align:center;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px #eec3c5}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.tiles>*{text-decoration:none;min-height:52px;border-radius:var(--r);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
+.tiles>a{background:var(--blue);color:#fff;box-shadow:none}.tiles svg{width:21px}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.tabs button{position:relative;min-height:58px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--soft)}
+.tabs svg{width:24px}.tabs [aria-current]{color:var(--blue)}.tabs [aria-current]::before{content:"";position:absolute;top:-1px;width:44px;height:4px;border-radius:0 0 4px 4px;background:var(--blue)}
+/* job cards */
+.row{position:relative;display:flex;align-items:center;gap:8px;width:100%;border-radius:12px;border:1px solid var(--line);background:#fff;padding:12px 12px 12px 26px;box-shadow:0 1px 4px #0b25400f}
+.row:not(.one)::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--c)}
+.row .t{flex:1}
+.row .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;margin-bottom:3px}
+.row strong{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.row b{display:block;line-height:1.3;font-weight:500}.row small,.row em{display:block;line-height:1.3}
+.row small{font-size:14px;color:var(--soft)}
+.row .st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--c)}.row .st::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.row em,.miss{font-style:normal;color:var(--bad);font-weight:600;font-size:14px}.row em{margin-top:5px}
+.row.one{display:block;padding:0;overflow:hidden;border-radius:14px;box-shadow:0 3px 12px #0b25401f}
+.row.one .n{display:block;background:var(--c);color:#fff;padding:14px 16px;font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.025em}
+.row.one .n.sub{font-size:27px}.row.one .n i{display:block;font-style:normal;font-size:16px;font-weight:600;letter-spacing:0;margin-top:6px}
+.row.one .t{display:block;padding:12px 16px 14px}.row.one b{font-size:18px;font-weight:700}.row.one small{font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px}
+.sq{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}.sq span{width:22px;height:7px;border-radius:3px;background:var(--c)}
+/* plan */
+.days{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:0 16px 8px}
+.days button{display:grid;justify-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--soft);min-height:66px}.days b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--ink)}
+.days [aria-pressed=true]{color:var(--blue)}.days [aria-pressed=true] b{background:var(--blue);color:#fff}
+.team{margin:0 -16px;padding:12px 16px 6px;border-bottom:8px solid var(--band);display:grid;gap:10px}
+.team .h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px}
+.team .l{flex:none;font-weight:800;font-size:18px}.team .l small{font-size:inherit;font-weight:inherit}
+.team .h b{flex:1;color:var(--soft);font-weight:500}.team .h u{font-size:15px}
+.pick{min-height:60px;border-radius:12px;border:1.5px dashed #9fb2c6;width:100%;text-align:center;font-weight:700;color:var(--blue)}
+.nth{font-size:16px}.more{justify-self:start;text-align:left}
+.go2{background:var(--tint);border-radius:var(--r);padding:9px 12px;font-weight:700;line-height:1.3;font-size:15px;color:var(--deep)}.go2 small{display:block;font-weight:400;font-size:14px;color:var(--ink)}
+.sw{display:flex;gap:12px;align-items:center;width:100%;min-height:60px}.sw span{flex:1;color:var(--soft);font-size:15px}.sw b{display:block;color:var(--ink);font-size:16px}
+.sw i{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:#b9c4d0;font-size:0;transition:background .15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:left .15s}
+.sw[aria-checked=true] i{background:var(--ok)}.sw[aria-checked=true] i::after{left:23px}
+.gets{font-size:14px;color:var(--soft)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:var(--band);border-radius:var(--r);padding:3px}
+.seg button{min-height:44px;text-align:center;border-radius:8px;font-weight:600;font-size:15px;color:var(--soft)}
+.seg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0b254033}
+/* people */
+.pp{display:inline-flex;align-items:center;min-height:28px;border-radius:14px;padding:1px 11px;font-weight:700;font-size:15px;color:var(--ink);background:var(--p)}
+.pp svg{width:15px;height:15px;margin:0 4px 0 -3px;stroke-width:3.5}
+.pp.a0{background:color-mix(in srgb,var(--p) 14%,#fff);box-shadow:inset 0 0 0 1.5px var(--p);color:var(--soft);font-weight:600}
+.pps{display:flex;flex-wrap:wrap;gap:5px;flex:1;align-items:center}
+.crew{background:var(--p);border-radius:14px;padding:12px 16px;display:grid;gap:8px}.crew b{font-size:18px;font-weight:800}.crew .pp{box-shadow:0 0 0 2px #fff}
+.crew p{font-size:15px}
+.pl{display:grid;list-style:none;padding:0}.pl li{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--line)}.pl .pp{min-width:84px;justify-content:center}.pl em{font-style:normal;font-weight:500;font-size:15px}.pl .n0{color:var(--bad)}.pl .n2{color:var(--ok)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips button{position:relative;min-height:60px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:8px 10px 8px 42px;font-weight:700;line-height:1.2}
+.chips button::before{content:"";position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--p)}
+.chips small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.chips [aria-pressed=true]{background:color-mix(in srgb,var(--p) 30%,#fff);box-shadow:inset 0 0 0 2px var(--ink)}.chips [aria-pressed=true] small{color:var(--ink)}
+/* notes, flags, files */
+.note{background:#fff7dc;border-radius:12px;padding:12px 14px}
+.nb{display:flex;gap:12px;align-items:flex-start;width:100%}.nb>span{flex:1}.nb small{display:block;color:var(--soft);font-size:14px;margin-top:4px}.nt{white-space:pre-line}
+.note b,.leftbox b{display:block;font-weight:700}.note label{font-weight:700;display:block;margin-bottom:6px}
+.leftbox{border-radius:12px;padding:12px 14px;background:#fdeeee}.leftbox ul{padding-left:20px}
+.fl{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;background:color-mix(in srgb,var(--f) 52%,#fff);border-radius:7px;padding:3px 9px 3px 6px;color:var(--ink)}
+.fl svg{width:17px;height:18px;flex:none}
+.fls{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.clear{display:block;color:var(--ok);font-weight:600;font-size:14px;margin-top:4px}
+.flags{display:grid;gap:8px}
+.fb{width:100%}.fb .fl{display:flex;min-height:56px;border-radius:12px;padding:6px 8px 6px 12px;font-size:16px;gap:12px}.fb .fl svg{width:26px;height:28px}.fb .fl>span{flex:1}
+.fb i{font-style:normal;background:#fff;color:var(--blue);border-radius:8px;padding:9px 13px;font-size:15px;font-weight:700}
+.down{display:flex;gap:8px;align-items:center;color:var(--ok);font-size:15px}.down>span{width:20px;flex:none}.down b{flex:1;font-weight:600}.down small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.file{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-bottom:1px solid var(--line);font-weight:600}
+.file i{flex:none;width:44px;height:44px;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;position:relative}
+.file span{flex:1}.file em{font-style:normal;font-weight:600;font-size:13px;border-radius:6px;padding:2px 8px;background:var(--band);color:var(--soft)}.file em.pdf{background:#fdeeee;color:var(--bad)}
+.day{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}.day>span:not(.pp){color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cell{position:relative;overflow:hidden;background:var(--band);display:block;width:100%;aspect-ratio:1;border-radius:8px}
+.cell>svg,.cell>img,.cell>video,.file i>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell .v{position:absolute;left:5px;bottom:5px;background:#0b2540d9;color:#fff;border-radius:5px;padding:1px 7px;font-size:13px}
+/* finish */
+.q{margin:0 -16px;padding:4px 16px 16px;border-bottom:8px solid var(--band);display:grid;gap:11px}
+.q h2{position:relative;padding-right:36px}.q h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}
+.q h2::after{content:"";position:absolute;right:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.q.done h2::after{box-shadow:none;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E")}
+.q.need h2 small{color:var(--s1)}.q.need h2::after{box-shadow:inset 0 0 0 2px var(--s1)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn button{min-height:50px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line);text-align:center;font-weight:700}
+.yn .y[aria-pressed=true]{background:var(--ok);color:#fff;box-shadow:none}.yn .x[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph .cell{width:76px;flex:none}
+.ph .add{width:76px;height:76px;border-radius:8px;border:1.5px dashed #9fb2c6;color:var(--blue);font-weight:600;font-size:13px;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center}.ph .add svg{width:24px}
+.prog{height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}.prog u{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ink)}.prog i{display:block;height:100%;background:var(--ok)}
+.mk{display:grid;grid-template-columns:1fr 1fr;font-size:13px;color:var(--soft);margin-top:-6px}.mk span:first-child{transform:translateX(50%);justify-self:end}.mk span:last-child{text-align:right}
+.stg{display:grid;gap:8px}
+.stg button{display:flex;align-items:center;gap:12px;min-height:54px;border-radius:12px;padding:6px 14px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.stg button::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--c)}
+.stg [aria-pressed=true]{background:var(--c);color:#fff}.stg [aria-pressed=true]::before{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 6px var(--c);background:#fff}
+/* fields: label sits inside the box */
+label{font-weight:600;display:block;margin-bottom:6px}
+.txt{width:100%;min-height:52px;border:1px solid #b9c7d6;border-radius:var(--r);padding:6px 14px;font-size:17px;background:#fff}
+textarea.txt{min-height:92px;padding-top:12px;resize:vertical}
+::placeholder{color:#6d7d90;opacity:1}
+div:has(>label+.txt){position:relative;border:1px solid #b9c7d6;border-radius:var(--r);background:#fff}
+div:has(>label+.txt):focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #1d6ab440}
+div:has(>label+.txt)>label{margin:0;padding:8px 14px 0;font-size:13px;font-weight:500;color:var(--soft)}
+div:has(>label+.txt)>.txt{border:0;background:none;outline:0;min-height:38px;padding:2px 14px 9px}div:has(>label+.txt)>textarea.txt{min-height:78px;padding-top:4px}
+.txt.no{font-size:22px;font-weight:700}
+form{display:grid;gap:14px}
+.empty{background:var(--band);border-radius:12px;padding:16px;color:var(--soft)}
+.meta{font-size:14px;color:var(--soft)}
+/* sheets */
+.over{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column}
+.shade{background:#071a2e8c;justify-content:flex-end}
+.sheet{background:#fff;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + var(--bot));max-height:88%;overflow:auto;display:grid;grid-auto-rows:max-content;gap:12px;animation:up .2s ease-out}
+.sheet::before{content:"";width:38px;height:5px;border-radius:3px;background:var(--line);justify-self:center;margin-bottom:2px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.sheet .full{width:100%;aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}.sheet .full>*{width:100%;height:100%;object-fit:contain}
+.sms{white-space:pre-line;background:#e6eaef;border-radius:18px 18px 18px 5px;padding:12px 15px;overflow-wrap:anywhere}
+.huge{font-size:30px;font-weight:800}.notes{padding-left:20px;display:grid;gap:9px}
+#saved{background:#fff;padding:calc(20px + var(--top)) 20px calc(20px + var(--bot));justify-content:center;gap:12px;overflow:auto;text-align:center}
+#saved>svg{width:92px;margin:0 auto;flex:none}#saved>svg circle{fill:var(--ok)}#saved>svg path{stroke:#fff}#saved.warn>svg circle{fill:var(--bad)}
+#saved p{color:var(--soft);margin-bottom:8px;font-size:17px}#saved p b{color:var(--ink)}#saved .fl{font-size:16px;margin:3px 0}
+#saved .big{flex:none}#saved .ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* camera */
+#cam{background:#0b0f14;color:#fff;padding:var(--top) 0 var(--bot)}
+#cam .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 16px;min-height:60px;line-height:1.3;font-size:15px}
+#cam .bar b{display:block;font-size:18px}#cam .bar button{min-height:44px;padding:0 18px;border-radius:22px;background:#ffffff26;font-weight:700}
+#cam .see{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:16px}#cam .see svg{position:absolute;inset:0;width:100%;height:100%}
+#cam .tag{position:absolute;left:12px;right:12px;bottom:12px;background:#0b0f14d9;border-radius:12px;padding:9px 14px;text-align:center;font-weight:600;font-size:15px}
+#cam .rec{position:absolute;top:12px;left:12px;background:#e0242c;border-radius:8px;padding:3px 11px;font-weight:700}
+#cam .ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 16px 6px}
+#cam .last{width:54px;height:54px;border-radius:10px;overflow:hidden;background:#232a33}#cam .last svg{width:100%;height:100%}
+#cam .num{justify-self:end;font-weight:700}
+#cam .shot{width:76px;height:76px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px #0b0f14,0 0 0 4px #fff}
+#cam .shot.v{background:#e0242c}#cam .shot.on{background:radial-gradient(#fff 0 26%,#e0242c 27%)}#cam .shot:disabled{opacity:.3}
+#cam .mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px auto 4px;width:200px}#cam .mode button{min-height:44px;border-radius:22px;text-align:center;font-weight:600}#cam .mode [aria-pressed=true]{background:#ffffff26;color:#ffd84a}
+#cam .real{text-align:center;text-decoration:underline;min-height:44px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active{transform:none}}
+</style></head><body>
+<div id="stage">
+ <div id="phone">
+  <div id="sbar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 78 14" fill="currentColor"><rect y="8" width="3.500" height="5" rx="1"/><rect x="5" y="5.500" width="3.500" height="7.500" rx="1"/><rect x="10" y="3" width="3.500" height="10" rx="1"/><rect x="15" width="3.500" height="13" rx="1"/><path d="M34 2.500c2.800 0 5.300 1.100 7.200 2.900l1.300-1.400A12.300 12.300 0 0034 .6c-3.300 0-6.300 1.300-8.500 3.400l1.300 1.400A10.400 10.400 0 0134 2.500zm0 4.200c1.600 0 3.100.6 4.200 1.700l1.400-1.400a8 8 0 00-11.200 0l1.400 1.400A6 6 0 0134 6.700zm0 3.700l-2.200 1.300L34 14l2.200-2.300z"/><rect x="50.500" y=".8" width="23" height="12" rx="3.600" fill="none" stroke="currentColor" opacity=".45"/><rect x="52.300" y="2.600" width="19.400" height="8.400" rx="2.200"/><path d="M75 4.800v4c1.300-.5 1.300-3.500 0-4z" opacity=".5"/></svg></div><div id="home" aria-hidden="true"></div>
+  <div id="screen"></div><div id="foot"></div><div id="over"></div>
+ </div>
+ <aside id="side"></aside>
+</div>
+<input type="file" id="fPhoto" accept="image/*" capture="environment" aria-label="Take a photo" hidden>
+<input type="file" id="fVideo" accept="video/*" capture="environment" aria-label="Take a video" hidden>
+<input type="file" id="fPick" accept="image/*,video/*" multiple aria-label="Add from my phone" hidden>
+<input type="file" id="fFile" accept="application/pdf,image/*" multiple aria-label="Add a file" hidden>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={back:ic('<path d="M15 5l-7 7 7 7"/>'),cam:ic('<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/>'),
+vid:ic('<rect x="2.500" y="6" width="13" height="12" rx="2"/><path d="M15.500 11l6-3.500v9l-6-3.500z"/>'),
+pin:ic('<path d="M12 21c5-6 7-9 7-12a7 7 0 00-14 0c0 3 2 6 7 12z"/><circle cx="12" cy="9" r="2.4"/>'),
+call:ic('<path d="M5 3h4l2 5-2.500 1.500a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>'),
+key:ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/>'),
+plan:ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5M8 15l3 3 5-5"/>'),
+list:ic('<path d="M4 5h16v5H4zM4 14h16v5H4z"/>'),plus:ic('<path d="M12 4v16M4 12h16"/>'),find:ic('<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>'),
+home:ic('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),swap:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"/>'),tick:ic('<path d="M4 13l5 5L20 6"/>'),send:ic('<path d="M3 11l18-8-7 18-3-7z"/>')};
+/* Drawn stand-ins for real site photos and drawings */
+const S={
+unit:'<rect width="200" height="200" fill="#d8d3c8"/><rect y="168" width="200" height="32" fill="#a99c86"/><g fill="#b9bfc6"><rect x="58" width="20" height="52"/><rect x="88" width="20" height="52"/><rect x="118" width="20" height="52"/></g><rect x="44" y="48" width="106" height="100" rx="5" fill="#fafafa"/><path d="M138 48h7a5 5 0 015 5v90a5 5 0 01-5 5h-7z" fill="#dcdfe2"/><rect x="58" y="112" width="68" height="20" rx="3" fill="#e4e7ea"/><rect x="78" y="66" width="34" height="16" rx="2" fill="#24303c"/><rect x="83" y="71" width="18" height="6" fill="#7fd0e8"/><path d="M97 148v24" stroke="#777" stroke-width="5"/>',
+duct:'<rect width="200" height="200" fill="#6b4f36"/><g fill="#b98d5d"><rect y="8" width="200" height="22"/><rect y="78" width="200" height="22"/><rect y="148" width="200" height="22"/></g><path d="M52 0V60C52 120 130 90 130 200" fill="none" stroke="#7f8a94" stroke-width="42"/><path d="M52 0V60C52 120 130 90 130 200" fill="none" stroke="#dfe5ea" stroke-width="36"/><path d="M52 0V60C52 120 130 90 130 200" fill="none" stroke="#aab4bd" stroke-width="36" stroke-dasharray="3 7"/>',
+manifold:'<rect width="200" height="200" fill="#c9b08c"/><path d="M0 50h200M0 130h200" stroke="#a88c64" stroke-width="5"/><g stroke="#2f7fc1" stroke-width="15" fill="none"><path d="M62 96C40 60 40 40 20 0M86 90C80 60 76 40 74 0M114 90C120 60 124 40 126 0M138 96C160 60 160 40 180 0"/></g><rect x="42" y="82" width="116" height="58" rx="6" fill="#d5dbe0"/><circle cx="100" cy="111" r="19" fill="#8d979f"/><circle cx="100" cy="111" r="13" fill="#3a4148"/><path d="M100 140v60" stroke="#e9edf0" stroke-width="34"/>',
+panel:'<rect width="200" height="200" fill="#b8c7bd"/><rect x="56" y="46" width="98" height="118" rx="10" fill="#8fa197"/><rect x="50" y="40" width="98" height="118" rx="10" fill="#fff"/><rect x="62" y="54" width="74" height="46" rx="4" fill="#1d2b33"/><path d="M72 88V76M84 88V68M96 88V72M108 88V62M120 88V70" stroke="#7fd0e8" stroke-width="6"/><circle cx="76" cy="128" r="11" fill="#dfe3e6"/><circle cx="122" cy="128" r="11" fill="#dfe3e6"/>',
+house:'<rect width="200" height="200" fill="#a9d3ea"/><path d="M0 128Q60 100 200 122v78H0z" fill="#7ea66b"/><rect x="42" y="84" width="118" height="82" fill="#f4efe6"/><path d="M28 88L100 36l74 52z" fill="#4b525c"/><rect x="84" y="118" width="28" height="48" fill="#b5382c"/><g fill="#5d7f95"><rect x="52" y="100" width="24" height="24"/><rect x="118" y="100" width="24" height="24"/></g><path d="M0 166h200v34H0z" fill="#b5b1a8"/>',
+vent:'<rect width="200" height="200" fill="#a9d3ea"/><path d="M0 60L200 20v180H0z" fill="#49505a"/><g stroke="#343a43" stroke-width="3"><path d="M0 90L200 50M0 122L200 82M0 154L200 114M0 186L200 146M40 52v38M90 42v38M140 32v38M66 77v38M116 67v38M166 57v38M40 114v38M166 89v38M66 141v38M116 131v38M166 121v38"/></g><path d="M66 98l72-14v50l-72 14z" fill="#20252c"/><path d="M72 104l60-12v8l-60 12zM72 118l60-12v8l-60 12zM72 132l60-12v8l-60 12z" fill="#6d7681"/>',
+drain:'<rect width="200" height="200" fill="#ddd8cc"/><rect y="160" width="200" height="40" fill="#a99c86"/><rect x="50" width="100" height="46" fill="#fafafa"/><path d="M100 46v40q0 14 14 14t14 14v-6q0 30-26 30t-26 20v42" fill="none" stroke="#8f979f" stroke-width="20"/><path d="M100 46v40q0 14 14 14t14 14v-6q0 30-26 30t-26 20v42" fill="none" stroke="#fff" stroke-width="14"/>',
+lock:'<rect width="200" height="200" fill="#8a949c"/><g stroke="#6c757d" stroke-width="7"><path d="M20 0v200M60 0v200M140 0v200M180 0v200"/></g><path d="M0 70h200M0 140h200" stroke="#5c646b" stroke-width="10"/><path d="M74 96V70a26 26 0 0152 0v26" fill="none" stroke="#e4e8eb" stroke-width="11"/><rect x="60" y="92" width="80" height="66" rx="8" fill="#d9a520"/><g fill="#1c1f24"><rect x="68" y="112" width="13" height="26" rx="2"/><rect x="85" y="112" width="13" height="26" rx="2"/><rect x="102" y="112" width="13" height="26" rx="2"/><rect x="119" y="112" width="13" height="26" rx="2"/></g>',
+air:'<rect width="200" height="200" fill="#fff"/><g fill="none" stroke="#14171d" stroke-width="3"><path d="M14 22h172v154H14zM104 22v66M14 104h64M104 104h82M104 120v56"/></g><g font-family="Arial" font-size="9" fill="#14171d"><text x="22" y="37">Living room</text><text x="112" y="37">Kitchen</text><text x="22" y="119">Bedroom</text><text x="112" y="119">Bathroom</text></g><g font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle"><g fill="#1d6ab4"><circle cx="54" cy="62" r="6"/><text x="54" y="84">in 12</text><circle cx="54" cy="140" r="6"/><text x="54" y="162">in 8</text></g><g fill="#c2262e"><circle cx="146" cy="56" r="6"/><text x="146" y="78">out 13</text><circle cx="146" cy="140" r="6"/><text x="146" y="162">out 8</text></g></g><text x="14" y="192" font-family="Arial" font-size="8" fill="#575d68">Example airflow design, litres a second</text>'};
+S.pot='<rect width="200" height="200" fill="#d9cdb8"/><rect x="96" y="14" width="84" height="150" fill="#7a2f2a"/><rect x="106" y="26" width="64" height="126" fill="#91403a"/><circle cx="114" cy="94" r="5" fill="#e6c15a"/><rect y="160" width="200" height="40" fill="#9b958a"/><path d="M50 116C30 90 24 80 22 60M52 116C52 86 54 70 48 46M56 116C70 92 78 80 84 66" stroke="#4c7a3a" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#f0c33c"><circle cx="22" cy="58" r="10"/><circle cx="48" cy="44" r="11"/><circle cx="84" cy="64" r="10"/></g><path d="M22 114h64l-9 58H31z" fill="#2f6fb5"/><path d="M17 106h74v14H17z" fill="#3f86d2"/><path d="M92 186h22M110 186v7M104 186v6" stroke="#e6c15a" stroke-width="5"/><circle cx="90" cy="186" r="8" fill="none" stroke="#e6c15a" stroke-width="5"/>';
+S.mark=S.air.replace('Example airflow design, litres a second','Example drawing, marked by hand')+'<g fill="none" stroke="#e0242c" stroke-width="3" stroke-linecap="round"><ellipse cx="90" cy="150" rx="17" ry="14"/><path d="M90 134Q84 60 60 64M94 134Q120 60 140 58"/></g><text x="78" y="154" font-family="Arial" font-size="10" font-weight="bold" fill="#e0242c">UNIT</text>';
+const svg=(k,f='slice')=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid ${f}" role="img" aria-label="Example picture">${S[k]}</svg>`;
+
+const ST=['Not started','First fix done','Second fix done','Complete'],SUB=['No fixing done yet','Second fix is next','Still to be commissioned','Commissioned, all finished'];
+const Q=[['unit','Unit installed?','Photo of the unit',2],['drain','Drain provided or connected?','Photo of the drain',1],['panel','Control panel wired?','Photo of the panel',2],['vent','Tile or slate vent connected?','A photo or two of the connection',1],['ducts','Ductwork and wiring photos','At least 15, up to 30',1]];
+const LEFT={vent:'Roof vent not connected',drain:'Drain not provided or connected',unit:'Unit not installed',panel:'Control panel not wired'};
+const CREW=['Niall','Tom','Marek','Dara','Victor','Conor'],SUP='Niall';
+let uid=0;
+const ph=(s,ago,who)=>s.split(' ').flatMap(t=>{const [k,q,n]=t.split(':');return Array.from({length:+n||1},()=>({id:++uid,k,q:q||'',ago,who}))});
+/* Drive: a pasted Google Maps link opens as it is, anything else (Eircode, pin numbers, address) becomes directions.
+   The made-up jobs have made-up Eircodes, so they go to the town instead. */
+const mapLink=t=>(String(t||'').match(/https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl|maps\.google\.[a-z.]+|(?:www\.)?google\.[a-z.]+)\/[^\s<>"]+/i)||[''])[0].replace(/^http:/i,'https:');
+const drive=j0=>{const j=info(j0),e=(j.eir||'').trim(),l=mapLink(e),c=l&&l.match(/[?&](?:q|query|ll|destination)=(?:loc:)?(-?\d+\.\d+)(?:,|%2C)(?:\+|%20)?(-?\d+\.\d+)/i);if(l&&!c)return l;
+const to=c?c[1]+','+c[2]:/XX/.test(e)?j.a.split(',').pop().trim()+', Ireland':e||j.a+', Ireland';return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination='+encodeURIComponent(to)};
+const where=t=>{t=(t||'').trim();return mapLink(t)?'✓ Google Maps link added. Drive will use it.':/^[a-z]\d[\dw]\s?[a-z0-9]{4}$/i.test(t)?'✓ Eircode added. Drive will use it.':t?'Drive will search Google Maps for this.':'No Eircode? Copy the Google Maps link you were sent and paste it here.'};
+const isAir=f=>/airflow/i.test(f.t);
+const addFiles=j=>(j.files.some(isAir)?'':`<button class="big" style="margin-top:10px" data-f="fFile" data-q="air">${I.plus}Add the airflow design (PDF)</button>`)+'<button class="link" data-f="fFile">Add another PDF or drawing</button>';
+const J=(id,a,eir,kind,st,c,key,note,files,ck,left,p)=>({id,a,eir,kind,st,c,key,note,files,ck,left,p});
+const AF={t:'Airflow design',k:'air',x:'PDF'},DR={t:'Marked-up drawing',k:'mark',x:'Picture'};
+let jobs=[
+J('2417','12 Example Road, Greystones','A63 XX00','One-off',1,{n:'Joe Sample',r:'Site foreman',p:'085 555 0101'},'Padlock code 0000 on the side gate','Park on the road, not in the driveway. Ducts for the kitchen go through the utility room.',[AF,DR],{vent:'y',drain:'y',unit:'n',panel:'n'},'Seal around the kitchen vent',ph('vent:vent:2 drain:drain duct:ducts:9 manifold:ducts:7',12,'Tom')),
+J('2421','Unit 4, Sample Court, Bray','A98 XX00','One-off',0,{n:'Mary Sample',r:'One-off',p:'085 555 0102'},'Key is in the lockbox by the front door, code 0000','',[AF,DR],{},'',[]),
+J('2409','27 Pretend Avenue, Howth','D13 XX00','One-off',2,{n:'Paul Example',r:'Site foreman',p:'085 555 0103'},'Ring Paul, he opens up at 8','Commission after the painters finish.',[AF],{vent:'y',drain:'y',unit:'y',panel:'y'},'',ph('unit:unit panel:panel',5,'Marek').concat(ph('vent:vent duct:ducts:10 manifold:ducts:6 drain:drain',30,'Dara'))),
+J('2424','3 Demo Close, Stepaside','D18 XX00','One-off',0,{n:'Ann Example',r:'Owner',p:'085 555 0104'},'','Attic is tight. Owner wants the unit in the utility room.',[],{},'',ph('house duct',3,'Niall')),
+J('2415','Madeup Cottage, Aughrim','Y14 XX00','One-off',1,{n:'Liam Sample',r:'Owner',p:'085 555 0105'},'Key under the blue flower pot','',[AF],{vent:'n',drain:'n',unit:'n',panel:'n'},'Slate vent waiting on the roofer',ph('duct:ducts:11',8,'Victor')),
+J('2398','88 Example Park, Wexford','Y35 XX00','One-off',3,{n:'Joe Sample',r:'Site foreman',p:'085 555 0101'},'','',[AF,DR],{vent:'y',drain:'y',unit:'y',panel:'y'},'',ph('unit:unit panel:panel vent:vent drain:drain duct:ducts:15',23,'Tom')),
+J('2386','5 Sample Mews, Naas','W91 XX00','One-off',3,{n:'Emma Sample',r:'Owner',p:'085 555 0106'},'','',[AF],{vent:'y',drain:'y',unit:'y',panel:'y'},'',ph('unit:unit panel:panel vent:vent drain:drain manifold:ducts:16',41,'Conor'))];
+const PC={Niall:['#ffb59a','peach'],Tom:['#ffd21f','yellow'],Marek:['#6cc9f5','light blue'],Dara:['#ff94c6','pink'],Victor:['#bfe34d','lime'],Conor:['#4fd6c4','mint']};
+let sites=[{id:'BS301',a:'Sample Meadows, Kilcoole',eir:'A63 XX01',key:'Site hut opens at 7:30. Padlock code 0000',note:'Hard hat, boots and vest. Sign in at the hut.',c:{n:'Frank Sample',r:'Site foreman',p:'085 555 0107'},files:[AF,DR]}];
+const U=(n,sub,st,o={})=>({id:'BS301_'+n,site:'BS301',sub,a:'Sample Meadows, Kilcoole',st,note:'',files:[],ck:{},left:'',p:[],...o});
+const okk={vent:'y',drain:'y',unit:'y',panel:'y'};
+jobs.push(U(1,'Block 27, House 17',0,{on:1,note:'Big house, two days. Upstairs first.',p:ph('duct:ducts:4 manifold:ducts:2',0,'Tom')}),U(2,'Block 27, House 18',0),U(6,'Block 27, House 19',0),U(3,'Block 26, House 12',1,{ck:{vent:'y',drain:'y',unit:'n',panel:'n'},p:ph('vent:vent drain:drain duct:ducts:15',6,'Dara')}),U(4,'Block 26, House 11',2,{ck:{...okk},p:ph('unit:unit panel:panel vent:vent drain:drain duct:ducts:15',9,'Marek')}),U(5,'Block 25, Apartment 1',3,{ck:{...okk},p:ph('unit:unit panel:panel vent:vent drain:drain duct:ducts:15',20,'Victor')}));
+const T=(n,who,...jobs)=>({n,who,jobs});
+let plan=[{t:[T('1',['Tom','Marek'],'BS301_1'),T('2',['Dara','Victor'],'2421'),T('3',['Niall','Conor'],'2409')]},{t:[T('1',['Tom','Marek'],'BS301_1'),T('2',['Dara','Victor','Conor'],'BS301_2','BS301_6'),T('3',['Niall'])]},{t:[T('1',[]),T('2',[]),T('3',[])]}];
+plan[0].sent=JSON.stringify(plan[0].t);
+let me='Tom',role='i',route='start',from='',q='',done=false,d=1,form=null,tq='',sheet=null,old=null;
+const GUESS={
+start:['Each phone remembers who you are, so you only pick this once.','A manager you hire later sees the same screens as you.'],
+today:['Opening this page tells the boss you opened the plan. Pressing OK tells the boss you agree. If the plan changes, they press OK again.','Drive opens Google Maps with the way there. The made-up jobs only go to the town.','An installer sees their own team’s job, for today and tomorrow.','They only see tomorrow after you press Send.','Each person keeps the same colour every day, whatever team they are on.'],
+find:['Everyone can open any job, with its padlock codes and phone numbers.'],
+job:['Anyone can write in the special notes of a job, and it shows who wrote last. Notes for a whole building site are only written by the boss or manager.','Anyone can take a flag down, you or an installer, but only with a picture. The job shows who did it, and anyone can put the flag back.','If you type NA for the key, the Key button is hidden for everyone. To bring it back, press Change details and clear the NA.','Only the boss or manager can add or change the key. The lads can only look at it.','Photos and videos taken here go straight to the job and don’t fill the phone. With no signal, they wait and send by themselves later.','Only the boss or manager can delete a PDF or drawing. The person who took a photo can delete it or take it again, and so can the boss.','The colour shows what is finished. Dark pink means second fix is done but it’s not commissioned yet.','Grey means nothing is fixed yet. This is an extra colour we added.','The installer can see everything on the job except prices, which are not in the app.'],
+finish:['The team answers every question at every visit, even after first fix. The app keeps the last answers, so next time they only change what’s different.','Purple flag is the unit, yellow is the drain, green is the controller, blue is the roof vent.','A job can’t be marked complete while a flag is up.','A “Yes” only counts with a picture. “Not yet” needs no picture.','Anyone on the team can fill it in.','They can still save with something missing. It then shows in red for you.'],
+plan:['When you send a change, only the people whose team or job changed get a buzz and a text. The first time you send a day’s plan, everyone does.','The text is a normal text message, so it can arrive with no internet. It has the job number and address, but not the key code.','A team can have more than one job in a day. Each one has its own number, photos and end list.','The day starts with teams 1, 2 and 3. You can add more, or remove one, for that day only.','Sending the plan gives each team everything on the job: pin, key, drawings and notes.','If you pick the same job two days in a row, it says “finish the job” by itself.'],
+jobs:['Flags show for anything not installed. No flags means it’s all installed.','Complete jobs sit in their own list.','You look for a job by its number, or by address if you forget it.'],
+site:['There is one location for the whole site, on the BS number. Houses don’t have their own.','The pin, key, foreman and site drawings are put in once, and every house gets them.','Every house or apartment is its own job, even when two are done on the same day.','Each house has its own colour, photos and end list.'],
+house:['The app makes the job number for you from the block and the house number, like BS301_BLK27_17.','You use block and house number most. Stage or road is only there if you need it.'],
+edit:['BS in front means a building site. Any other number is a one-off.','You give each job its number yourself.','You can add the rest later. Only the number and address are needed to start.']};
+const job=id=>jobs.find(j=>j.id===id),site=id=>sites.find(j=>j.id===id);
+/* a house's own number: BS301_BLK27_17. Every house or apartment is its own job. */
+const code=(id,sub)=>{let t=sub,h=t.match(/(?:^|,\s*|\s)(?:houses?|apartments?|units?)\s+(.+)$/i);if(h)t=t.slice(0,h.index);const b=t.match(/block\s+([\w]+)/i),x=t.replace(/block\s+\w+/i,'').replace(/[\s,]+/g,'');
+return [id,x,b&&'BLK'+b[1],h&&h[1].trim().replace(/\s*(?:,|&|and)\s*/gi,'/').replace(/\s+/g,'')].filter(Boolean).join('_').toUpperCase()};
+/* "18 and 19" or "18 to 21" makes one job each */
+const mkSubs=s=>{const lab=s('house').match(/^(apartment|apt|unit|house)s?\b\.?\s*/i),L=lab?(/^ap/i.test(lab[1])?'Apartment':/^u/i.test(lab[1])?'Unit':'House'):'House',hs=s('house').slice(lab?lab[0].length:0).split(/\s*(?:,|&|\/|\band\b)\s*/i).filter(Boolean).flatMap(h=>{const m=h.match(/^(\d+)\s*(?:to|-|–)\s*(\d+)$/i);return m&&+m[2]>+m[1]&&m[2]-m[1]<60?Array.from({length:m[2]-m[1]+1},(_,i)=>String(+m[1]+i)):[h]}),pre=[s('stage'),s('block')&&'Block '+s('block').replace(/^(block|blk|bk|bl)\s*/i,'')].filter(Boolean);
+return [...new Set(hs)].map(h=>[...pre,L+' '+h].join(', ')).concat(hs.length||!pre.length?[]:[pre.join(', ')])};
+const brk=t=>esc(t).replace(/_/g,'_<wbr>');
+const num=j=>j.site?code(j.site,j.sub):j.id,nm=j=>j.sub||j.a,units=s=>jobs.filter(j=>j.site===s.id);
+const info=j=>{const s=j.site&&site(j.site);return s?{...j,a:s.a,eir:s.eir,key:s.key,c:s.c,files:[...j.files,...s.files],note:[j.note,s.note].filter(Boolean).join(' ')}:j};
+const say=j=>j.st===0&&j.on?'First fix started':ST[j.st];
+const pp=w=>`<span class="pp" style="--p:${PC[w][0]}">${w}</span>`;
+/* same job as the day before: it becomes "finish the job" by itself */
+const again=(n,id)=>n>0&&id&&job(id).st<3&&plan[n-1].t.find(t=>t.jobs.includes(id));
+const fin2=(n,id)=>{const o=again(n,id);return o?`<p class="go2">Finish the job started ${n===1?'today':'the day before'}<small>Started by ${o.who.join(' and ')}</small></p>`:''};
+const ducts=j=>j.p.filter(x=>x.q==='ducts').length;
+const FL={unit:['#cfa8ff','Purple','Unit'],drain:['#ffd21f','Yellow','Drain'],panel:['#4fd07a','Green','Controller'],vent:['#6db1ff','Blue','Roof vent']};
+const flag=(k,t)=>`<span class="fl" style="--f:${FL[k][0]}"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M4 2v23" stroke="#14171d" stroke-width="2.6" stroke-linecap="round"/><path d="M5 3h17l-4.500 5.500L22 14H5z" fill="${FL[k][0]}" stroke="#14171d" stroke-width="1.8" stroke-linejoin="round"/></svg>${t}</span>`;
+/* a flag is up when the answer is "Not yet", or was never answered once first fix is done */
+const flags=j=>Object.keys(FL).filter(k=>j.ck[k]==='n'||(j.st>=1&&!j.ck[k]));
+const wasUp=j=>Object.keys(FL).filter(k=>j.fd?.[k]&&j.ck[k]==='y').map(k=>`<p class="down"><span>${I.tick}</span><b>${FL[k][2]} done<small>${esc(j.fd[k])} took the flag down</small></b><button class="link" data-a="flagup" data-k="${k}" aria-label="Put the ${FL[k][2].toLowerCase()} flag back">Put it back</button></p>`).join('');
+const reflag=k=>{const j=split()[1];if(j?.fd?.[k]&&!j.p.some(x=>x.q===k)){j.ck[k]='n';delete j.fd[k]}};
+/* anyone writes special notes right on a job; the notes for a whole site are the boss's, and show under them */
+let ned=null;
+const noteBox=o=>{const b=role==='b'||'ck' in o,s=o.site&&site(o.site),t=s?'Special notes for this house':'Special notes',up=s&&s.note?`<div class="note"><b>For all of ${s.id}</b>${esc(s.note)}</div>`:'';
+if(b&&ned!==null)return `<div class="note"><label for="ntxt">${t}</label><textarea class="txt" id="ntxt" placeholder="Parking, access, anything they must know">${esc(ned)}</textarea><div class="two" style="margin-top:10px"><button class="big line" data-a="noteno">Cancel</button><button class="big" data-a="noteok">Save</button></div></div>${up}`;
+return (b?`<button class="note nb" data-a="note"><span><b>${t}</b><span class="nt">${esc(o.note)||'Nothing yet. Tap to write.'}</span>${o.note&&o.nw?`<small>Last written by ${esc(o.nw)}</small>`:''}</span><u>${o.note?'Change':'Write'}</u></button>`:o.note?`<div class="note"><b>${t}</b><span class="nt">${esc(o.note)}</span></div>`:'')+up};
+const flagDown=(j,k)=>{j.ck[k]='y';(j.fd??={})[k]=role==='b'?'The boss':me};
+const lefts=j=>{const o=[];if(j.st>=1&&ducts(j)<15)o.push(`Ductwork photos: ${ducts(j)} taken, at least 15 needed`);if(j.left)o.push(j.left);return o};
+const flRow=(j,one)=>{const f=flags(j);return f.length?`<span class="fls">${f.map(k=>flag(k,FL[k][2])).join('')}</span>`:one&&j.st>=1?`<span class="clear">No flags${lefts(j).length?'':'. All installed'}.</span>`:''};
+const things=n=>n+(n===1?' thing':' things')+' left to do';
+const date=n=>{const x=new Date();x.setDate(x.getDate()+n);return x};
+const dn=n=>n===0?'Today':n===1?'Tomorrow':date(n).toLocaleDateString('en-IE',{weekday:'long'});
+const full=n=>date(n).toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'});
+const pic=(x,f)=>x.url?(x.v?`<video src="${x.url}" muted playsinline controls></video>`:`<img src="${x.url}" alt="Photo you added">`):svg(x.k,f);
+const row=(j,at,one)=>{const n=lefts(j).length;return `<button class="row s${j.st} ${one?'one':''}" ${at}>${one?`<span class="n ${j.site?'sub':''}">${brk(num(j))}<i>${say(j)}</i></span>`:''}<span class="t">${one?'':`<span class="hd"><strong>${brk(num(j))}</strong><span class="st">${say(j)}</span></span>`}<b>${esc(nm(j))}</b>${j.site?`<small>${esc(site(j.site).a)}</small>`:''}${j.st===2?'<small>Still to be commissioned</small>':''}${flRow(j,one)}${n?`<em>${things(n)}</em>`:''}</span></button>`};
+const srow=x=>{const u=units(x);return `<button class="row site" data-go="site-${x.id}"><span class="t"><span class="hd"><strong>${x.id}</strong><small>Building site, ${u.length} ${u.length===1?'job':'jobs'}</small></span><b>${esc(x.a)}</b><span class="sq">${u.map(j=>`<span class="s${j.st}"></span>`).join('')}</span>${(n=>n?`<em>${n} with flags</em>`:'')(u.filter(j=>flags(j).length).length)}</span></button>`};
+const colours=`<div class="key">${ST.map((s,i)=>`<span class="s${i}">${s}</span>`).join('')}</div>`;
+const av=w=>`<span class="av" style="--p:${PC[w][0]}">${w[0]}</span>`,hello=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+let jt='j';
+const bare=t=>t.toLowerCase().replace(/[-_]/g,'');
+const match=(s,l)=>{const w=s.split(/[\s,]+/).filter(t=>bare(t));return l.filter(j=>{const n=num(j),h=bare([n,...(j.site?['','BL','BK'].map(k=>n.replace('BLK',k)):[]),j.a,j.sub||''].join(' '));const ps=j.site&&(n+' '+j.a+' '+j.sub).split(/[\s_,]+/).map(x=>x.replace(/^[a-z]+(?=\d)/i,''));return w.every(t=>ps&&/^\d+$/.test(t)?ps.some(x=>x.startsWith(t)):h.includes(bare(t)))})};
+const ur=j=>row(j,`data-go="job-${j.id}"`).replace(/<small>.*?<\/small>/,'');
+const isDone=x=>{const u=units(x);return u.length>0&&u.every(j=>j.st===3)};
+const some=k=>[...sites.filter(x=>isDone(x)==k).map(srow),...jobs.filter(j=>!j.site&&(j.st===3)==k).sort((a,b)=>b.id-a.id).map(j=>row(j,`data-go="job-${j.id}"`))];
+const list=()=>{if(!q)return (role==='i'?[...some(false),...some(true)]:some(done)).join('')||'<p class="empty">Nothing here yet.</p>';const l=match(q,jobs),ss=match(q,sites);return ss.map(srow).join('')+l.map(j=>row(j,`data-go="job-${j.id}"`,l.length===1&&!ss.length)).join('')||`<p class="empty">No job “${esc(q)}”. Check the number, or type the street or town.</p>`};
+const search=`<div><label for="q">Type the job number</label><input class="txt no" id="q" inputmode="search" autocomplete="off" placeholder="2417 or BS301"></div>`;
+const top=(to,t,r='')=>`<div class="top"><button data-go="${to}">${I.back}${t}</button>${r}</div>`;
+const tabs=c=>`<div class="tabs">${(role==='b'?[['plan','Plan',I.plan],['jobs','Jobs',I.list],['edit','Add a job',I.plus]]:[['today','Today',I.home],['find','All jobs',I.list]]).map(([r,t,i])=>`<button data-go="${r}" ${r===c?'aria-current="page"':''}>${i}${t}</button>`).join('')}</div>`;
+const dirty=()=>plan[d].sent!==JSON.stringify(plan[d].t);
+/* who gets a buzz: only people whose team mates or job are different from what was last sent */
+let news={};
+/* who has seen the plan, for each day: {} sent, o = time opened, k = time they pressed OK */
+const seenAll=p=>p.map(x=>x.sent?Object.fromEntries(JSON.parse(x.sent).flatMap(t=>t.who).map(w=>[w,{o:'13:05',k:'13:06'}])):{});
+let ack=seenAll(plan);ack[0].Victor={};ack[0].Conor={o:'13:20'};
+const clock=()=>new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit',hour12:false});
+const ps=w=>{const a=plan[d].sent&&!buzz().includes(w)?ack[d][w]:null,k=a?.k?2:a?.o?1:0;return `<span class="pp a${k}" style="--p:${PC[w][0]}">${k===2?I.tick:''}${w}</span>`};
+const toOk=()=>[0,1,2].filter(n=>ack[n][me]&&!ack[n][me].k);
+const okd=()=>Object.values(ack[d]).filter(a=>a.k).length;
+/* key pictures live on the job, or once on the building site */
+const kh=()=>{const j=split()[1];return site(j.site)||j};
+const noKey=t=>/^(n\.?\s*[\/\\]?\s*a\.?|not applicable)$/i.test((t||'').trim());
+const kp=j=>(site(j.site)||j).keyP||[];
+for(const [o,k] of [[job('2417'),'lock'],[job('2415'),'pot'],[sites[0],'lock']])o.keyP=[{id:++uid,k}];
+const sig=(t,w)=>{const x=t.find(y=>y.who.includes(w));return x?x.jobs+'|'+[...x.who].sort():''};
+const buzz=()=>{const a=plan[d].sent?JSON.parse(plan[d].sent):[];return CREW.filter(w=>sig(a,w)!==sig(plan[d].t,w))};
+/* buzz in the app and a normal text message; the boss can switch the texts off */
+let texts=true,chg=false;
+const sms=w=>{const x=plan[d].t.find(y=>y.who.includes(w)&&y.jobs.length),day=d<2?dn(d).toLowerCase():dn(d);if(!x)return `New Star: ${w}, you are not on a job ${d<2?day:'on '+day} now.`;const o=x.who.filter(v=>v!==w);return `New Star: ${w}, your plan for ${day}${chg?' has changed':''}. Team ${x.n}${o.length?' with '+o.join(' and '):', on your own'}.\n`+x.jobs.map(id=>{const j=job(id);return num(j)+', '+(j.sub?j.sub+', ':'')+j.a}).join('\n')};
+const mine=n=>plan[n].sent&&JSON.parse(plan[n].sent).find(t=>t.who.includes(me));
+const V={
+start:()=>[`<div class="hero"><svg viewBox="0 0 402 380" role="img" aria-label="A house with a ventilation unit in the attic and ducts to each room"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#155285"/><stop offset="1" stop-color="#2f82cf"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h402v380H0z"/><path d="M0 330q90-26 200-14t202-10v74H0z" fill="#0f4373"/><path d="M38 190L201 76l163 114z" fill="#0b2540"/><path d="M286 98h26v52l-26-18z" fill="#0b2540"/><path d="M66 184L201 90l135 94v156H66z" fill="#fff"/><path d="M66 184h135V90z" fill="#f3f7fb"/><path d="M66 184h270v7H66zM66 262h270v6H66zM198 190h6v150h-6z" fill="#c9d8e7"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1d6ab4" stroke-width="11"><path d="M178 156h-40q-12 0-12 12v36M126 170v112"/></g><g stroke="#d21222" stroke-width="11"><path d="M224 156h42q12 0 12 12v36M278 170v112M236 140q4-22 26-22h37V92"/></g></g><g><rect x="172" y="128" width="58" height="50" rx="6" fill="#0b2540"/><rect x="180" y="136" width="42" height="24" rx="3" fill="#2b4a68"/><circle cx="201" cy="148" r="8" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M201 142v12M195 148h12" stroke="#fff" stroke-width="2.500"/><circle cx="187" cy="169" r="2.500" fill="#4fd07a"/></g><g fill="#1d6ab4"><path d="M108 204h36v7h-36zM108 282h36v7h-36z"/></g><g fill="#d21222"><path d="M260 204h36v7h-36zM260 282h36v7h-36z"/></g><g fill="none" stroke="#8db9e2" stroke-width="3" stroke-linecap="round"><path d="M114 220q-5 7 0 14M126 220q-5 7 0 14M138 220q-5 7 0 14M114 298q-5 7 0 14M126 298q-5 7 0 14M138 298q-5 7 0 14"/></g><g fill="none" stroke="#eba0a6" stroke-width="3" stroke-linecap="round"><path d="M266 234q5-7 0-14M278 234q5-7 0-14M290 234q5-7 0-14M266 312q5-7 0-14M278 312q5-7 0-14M290 312q5-7 0-14"/></g><g fill="#c9d8e7"><path d="M74 246h44v16H74zM74 238h10v24H74z"/><path d="M218 312h34v28h-34zM310 300h18v40h-18zM76 318h46v22H76z"/></g><path d="M66 338h270v6H66z" fill="#0b2540"/></svg></div><main style="padding-top:20px"><div><img class="logo" alt="NewStar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADnCAMAAADxeHWrAAAABlBMVEX///8darQSIhflAAAAAXRSTlMAQObYZgAACXRJREFUeNrt3dmWGjEMBND2//90XifgpUqLrTZVbwG3LekCgRlO8jyKoiiKoiiKovxkWjtdgZKZ1iR8c1qT8M1pTcI3pzUJ35z2N6eLUaLTPnK6HiU2rUn45rQm4ZvTmoRvThvldGFKSFqT8M1pTcI3pzUJ35y2zOkKFU/WvhJ+cRBeCb83oK+IXxrcV8JvDOMr4feF85Xwy8LyivhdsfhK+D2x+Ur4LbH6ivgdcfhKuH5cvBIuH6+viGsnwFfCdRPCK+GyifIVcc0E+kq4YEJ9RVwt0bwSrpUEXwnXSQqviMskzVfCJUJxifhtYa0k/K4YoET8opiUJPyWWIloYREfiYNHwvXjw5Fw9bhlUon1UHEmgoUWhmn0YuBNEEmWcNQD5VcT55HzJA57oPxoNmPwmwrYk1BeZj98YwE7EszLbAnvLWBzop++7LbY9gK2JoeX2Bg7QcC2pPEymyOnCNiSmCdXwP7rgwRsSDIvc8TyLAHT2cBLnLI6T8BstvASBy3OFDCXbbzEYdNjBczE81TKPG9ysoCJbOYljhyfLmA4B3iJY0cFCBjMIV785EERAsZyjBc/vF+IgJEc5cUL6NUi4HWO88I1dOo5XXj9xPAOLiF2MhILeJEQ3ghgI7GApwnijQE2CQvYO1DzVpObfRXRD4IfTeh0goAziE/P+VCCZxMGrH+iKSThkwkEjhY+PesTiZ9LJLD+HT1nMqYSC6x/CtORnJlEAwcSnx743mRNJB44jPj0yHcmbxwZwPonx8lkDiMHWP9rQOyoYnef3BxbtoCxOUXvP7k5uvSfB86fQiKwl/j08POzYwapwD7i0+PPzp4BJAN7iE8D5GZX++nA+l8wTTPJPGlyc1Y7vwW8tfMtwPq/qIlR5B83uTmxrx8h3t7yNmARr0ew6cjJzbn93U58pNGtwMsmbyb+iSbXjV7a/e39Md1eOIKLW7N0fNsgrmzK1fVV0zjdz+DcHeX8AHGBVg4CX/80LtHEUeCbiavUfxj4VuI6pR8Hfi40rlRzBeC7iIuVWwP4uca4XKFlgG8grlhiIeDn5cY1a6sF/F7imlU99YCfVxpXq2dW2nlg45f0yozwWCFQdSWAn/c8jc9XQBVYB/h5hXFx3M8Ss4H5TUsb+8/cUfU2YKNIVeKQw3YUvQfYRVLPuH8If/AtwH6SUsYjW/7YO4CDQEoZTwqzXrqpvHjgQI2Sxp4TLwAOlyhn7Dnv/cApDLWMfxo4zaCQseeotwPnzr+IseeglwMv93D3xxvv+Xa35drwwvIDte3u77Sx54h3A8M9+9s7afyzwEzLR/75gJw+qc0vAj5w5CZjz9ZvBj7g2zs4H1nAB4rfafx3H3ZTAYdVkIc8AkZ2PD4je4JfBWPqSEH+73oBGzcKLCbaeAhM/nrM1+L2xJQe2n0S8v8Xchv9OHBK9+HKvwnsfNn72iS1Ph/yx3pqAwFndx+ALODKwP2CKeTPdUzrAj7RPak8BW74UTtbDB5SwCYl+gGrFLBhk9P9MFXaXt4rt7io/NeACeH3AocIv6N7Af8OMC18C7Cx+Hd03+szAbi1iJHmtB0AbPqeonMShsmz3VteypdXwL2D6wb7mafcoFBXwicaptRHAs/nHwbAxoZHDdrgpCoMd97OfD/68TADNj08coDZOewCNgubgA0PiAkwVXl/KbYFsMbQGA9sep9AzdgHbHlITIC5uhFgRM86DKsc2uN4lVE4Cxh5oezuZgLGnsKrJba+jgHz3zQMBQZeKLub2YAh4cUKY18GYNvbBGbIO4DXz6NawMNCCGF0zMg60CoBePByYwKmCx4uBXaZLpheD9+ZCmz71r8D2NbG3/vpauF3mS7gxZT8wPCvu0GsBwk5ZKCR1ZJO345vZfiAl3VjwkDV4DpwI8KYWIz+ZbNYYfnxN/hMYn8mwQ1//NBCpuIBnr3gEqNbLrUJfC6wfBEbBuY+sSLNI8DoE89uMBHG/zLG580RjCoM2t0ODNVivxx9SGMjsRIfA47bfbHv8E7vhPYCW4WjgOl3gtbN6Xfxx4GfGGAjcQYw8mEucnM3MHy4qePVScRQDMKHgEM3n+89usvyxGFm9/c+cDLkJKCZhgFTP45x7E1vvga2NnYC+JkYG1iMCKwB1dO6Z+haohpy5497Zzus7gPGQYyGnTq1k8uXfY+OXGsCJp7C/92DrOPGAgvfATx7Ci+B7Z3BwA+wzvPGc7LFJcAT4VrAkzf5rqmUAnbtHQTMlDNeC9zzuXC8uW/myweaEbh1YyFCT4EKWV5bBTh8/njx7M6lgNvq2maLFfhZ72DyjfnmCal7Bnj4FM4EBj5BsQujhQ1zN8xhB/BIeBPw4K37AtI1lX4rTmDbHAT8LNZ53uNGAhvnsAV40OgJ4M6t8MJgYWru5jnsAe5/2O5ea/SdfQrp3govLAHsmMMB4Da7NgG4+9EMvS3w6xZm4FXHBYC7wgeA5+jLp/UZ4GWzvwk8d4MXBv4Y0fg2jun0HHBPeAkcNdrObYuFYUWEA/MIm4B7nXavTQDGP/MuFvqqsAEveUsCfz2F6b6p2r5ugRceBwZ8iwB3ShUwB2xbsw34u9cqwONfQLh9vcDQfAX8+Xf+eGX/zzFFXA/81Wwy8NgNXlgJ2IpQGDj6NXq8L7zQNSAeGBtGGeDPbvvXpgFDQ+hcF1SD5SdZbwP+WJ4NPHKDFwrYA9zWwLFP4dmu8ELHfH4B+P/1h4CnK7/+EFXBDBj5hGtG2As8+mVCXEX9054F298Tw06f/xyKBAa/MGPcA9qcb7kO8N97k3x/BHj522t3Sf2d5q/QO4Ato2PXvBA46gsVKzYOGKtrPvpbgfvCkyV8Ub2dlmzfK1fbcn2aZkcuqQHcFZ6t4Kvq7LRkW9XUW8x0aZvdck3MMVgblmsG1+Kjps/yr0Q+vSCbIYdRe1QB7gkvlkz34s6CV8KbWvoDdrGdFETkvJoGno6IOipi5fiNYhvFordcgx1UE3j1VgylSAFudMh9oKrQk04As391mMbX3ydiZZAv9nxHtn8lMDFG4qiQlUG+4424w56CwNDr4SXAho2o056SwNjrYYRw/kp7bchP5lenfSx5FzA6yaASiWZCeB/wndL6gILA6PPFP8QUYIyYHsPoutUBFYHhTzreGWY8FJDKHD+bB4/q3R1KtC3OER4ozbeHedGrU7k7d2nY1VXbVxRFURRFURRFURRFURRFURRFURRFURRFUbLyDzXwY2BKIC9hAAAAAElFTkSuQmCC"><h1>Jobs and photos</h1><p style="color:var(--soft);margin-top:4px">Who is using this phone?</p></div>
+<button class="who" data-a="inst"><i>${I.cam}</i><span><b>I’m an installer</b>See my job, take photos, finish up</span></button>
+<button class="who" data-a="boss"><i>${I.plan}</i><span><b>I’m the boss</b>Plan the teams and find any job</span></button><p class="meta" style="text-align:center">Design preview. Jobs are made up and nothing is saved.</p></main>`,''],
+today:()=>{toOk().forEach(n=>ack[n][me].o||=clock());const wait=toOk(),ch=Object.keys(news[me]||{}),card=n=>{const t=mine(n);if(!t)return `<p class="empty">${n&&!plan[n].sent?'Tomorrow’s plan isn’t sent yet. It shows up here when the boss sends it.':'No job for you '+(n<2?dn(n).toLowerCase():'on '+dn(n))+'.'}</p>`;const o=t.who.filter(w=>w!==me),k=t.jobs.length,tm=n?`<p class="meta">Team ${t.n}${o.length?' with '+o.join(' and '):', on your own'}</p>`:'';return t.jobs.map((id,i)=>{const j=job(id);return (k>1?`<b class="nth">Job ${i+1} of ${k}</b>`:'')+fin2(n,id)+row(j,`data-go="job-${j.id}"`,1)+(n?'':`<a class="big" href="${esc(drive(j))}" target="_blank" rel="noopener">${I.pin}Drive there</a>`)}).join('')+tm+``},crew=(t=mine(0))=>{if(!t)return '';const o=t.who.filter(w=>w!==me);return `<div class="crew" style="--p:${PC[me][0]}"><div class="pps"><b>Team ${t.n}${o.length?' with':', on your own'}</b>${o.map(pp).join('')}</div><p>Your colour is ${PC[me][1]}.</p></div>`};
+return [`<header><div class="top"><button data-go="start">${I.back}Start</button><button data-a="who"><u>Not ${me}?</u></button></div><div class="hello" style="padding-top:2px"><div><p>${full(0)}</p><h1>${hello()}, ${me}</h1></div>${av(me)}</div></header><main>${crew()}${wait.length?`<div class="note" role="status"><b style="font-size:20px">${ch.length?'Your plan has changed':'New plan for you'}</b>Look at ${wait.map(n=>n<2?dn(n).toLowerCase():dn(n)).join(' and ')}, then press OK below.</div>`:''}<h2>${(mine(0)?.jobs.length||0)>1?'Your jobs':'Your job'} today</h2>${card(0)}<section class="sec"><h2>Tomorrow</h2>${card(1)}</section>${plan[2].sent?`<section class="sec"><h2>${dn(2)}</h2>${card(2)}</section>`:''}</main>`,`${wait.length?'<div class="act">':''}${wait.length?`<button class="big ok" data-a="gotit">${I.tick}OK, got it</button></div>`:''}${tabs('today')}`]},
+find:()=>[`<header style="padding-top:12px"><h1>All jobs</h1></header><main>${search}${colours}<div id="res" style="display:grid;gap:10px">${list()}</div></main>`,tabs('find')],
+jobs:()=>[`<header>${top('start','Start')}<h1>Jobs</h1></header><main>${search}<div class="seg" id="sg" ${q?'hidden':''}>${[0,1].map(k=>`<button data-a="done" data-k="${k}" aria-pressed="${done==k}">${k?'Complete':'Not complete'} (${some(!!k).length})</button>`).join('')}</div>${colours}<div id="res" style="display:grid;gap:10px">${list()}</div></main>`,tabs('jobs')],
+plan:()=>{const t=plan[d].t,free=CREW.filter(w=>!t.some(x=>x.who.includes(w)));
+return [`<header>${top('start','Start')}<h1>${d<2?'Plan for '+dn(d).toLowerCase():'Plan for '+dn(d)}</h1><p>${full(d)}</p></header><div class="days">${[0,1,2].map(n=>`<button data-a="day" data-k="${n}" aria-pressed="${n===d}">${dn(n)}<b>${date(n).getDate()}</b></button>`).join('')}</div><main style="padding-top:0">
+${t.map((x,i)=>{const js=x.jobs.map(job).filter(Boolean);return `<section class="team"><button class="h" data-a="people" data-i="${i}"><span class="l">Team ${x.n}</span>${x.who.length?`<span class="pps">${x.who.map(ps).join('')}</span>`:'<b>No one yet</b>'}<u>Change</u></button>${js.map((j0,k)=>{const j=info(j0),m=j.site&&js.slice(0,k).some(o=>o.site===j.site)?[]:[!j.eir&&'map pin',!j.key&&!kp(j).length&&'key or padlock',!j.files.some(isAir)&&'airflow design'].filter(Boolean);return fin2(d,j.id)+row(j,`data-a="pickjob" data-i="${i}" data-k="${k}"`)+(m.length?`<p class="miss">Missing on this job: ${m.join(', ')}. <button class="link" style="min-height:0" data-go="${!m.includes('map pin')?'job-'+j.id:'edit-'+(j.site||j.id)}">Add it</button></p>`:'')}).join('')}${js.length?`<button class="link more" data-a="pickjob" data-i="${i}" data-k="${js.length}">Add another job for this day</button>`:`<button class="pick" data-a="pickjob" data-i="${i}" data-k="0">Pick a job number</button>`}</section>`}).join('')}
+${old||!freeL()?'':`<button class="big line" data-a="addteam">${I.plus}Add team ${freeL()}</button>`}
+<p class="gets">Pale name: not opened yet. Full colour: opened it. With a tick: pressed OK.</p>
+${free.length?`<div class="empty pps"><b>Not on a team:</b>${free.map(pp).join('')}</div>`:''}
+<button class="big line" data-a="crew">${old?'Go back to separate teams':'Put everyone on one job'}</button><button class="sw" role="switch" aria-checked="${texts}" data-a="texts"><span><b>Send a text message too</b>${texts?'They get a buzz and a text.':'They only get a buzz from the app.'}</span><i>${texts?'On':'Off'}</i></button></main>`,
+`<div class="act">${dirty()?`<button class="big" data-a="send">${I.send}${plan[d].sent?'Send the changes':'Send plan to everyone'}</button>${plan[d].sent&&buzz().length?`<div class="pps" style="justify-content:center"><span class="gets">${texts?'Buzz and text go to:':'Buzz goes to:'}</span>${buzz().map(pp).join('')}</div>`:''}`:`<button class="big ${okd()===Object.keys(ack[d]).length?'ok':'line'}" data-a="acks">${okd()===Object.keys(ack[d]).length?I.tick+'Everyone pressed OK':`Sent. ${okd()} of ${Object.keys(ack[d]).length} pressed OK`}</button>`}</div>${tabs('plan')}`]},
+job:j0=>{const j=info(j0),keyed=j.key||kp(j0).length,l=lefts(j),b=role==='b',days=[...new Set(j.p.map(x=>x.ago))].sort((a,c)=>a-c);
+return [`<header class="s${j.st}" style="padding-bottom:8px">${top(from||(b?'jobs':'today'),'Back',b?`<button data-go="${j.site?'house':'edit'}-${j.id}"><u>Change details</u></button>`:'')}<span class="pill">${say(j)}</span><h1 class="num ${j.site?'sub':''}">${brk(num(j))}</h1><p class="addr">${esc(nm(j))}</p>${j.site?`<p>${esc(j.a)}</p>`:''}<div class="steps">${['First fix','Second fix','Commissioned'].map((s,i)=>`<span class="${j.st>i?'on':''}">${s}${j.st>i&&i<2?' done':''}</span>`).join('')}</div>
+<div class="tiles" style="margin-top:14px"><a href="${esc(drive(j0))}" target="_blank" rel="noopener">${I.pin}Drive</a>${noKey(j.key)?'':`<button data-a="key">${I.key}${role==='b'&&!keyed?'Add key':'Key'}</button>`}<button data-a="call">${I.call}Contact</button></div></header><div class="jt">${[['j','Job'],['p',`Photos (${j.p.length})`]].map(([k,t])=>`<button data-a="jt" data-k="${k}" aria-pressed="${jt===k}">${t}</button>`).join('')}</div><main>${jt==='j'?`
+${flags(j).length?`<div class="flags"><h2>Not done yet</h2>${flags(j).map(k=>`<button class="fb" data-a="flagq" data-k="${k}">${flag(k,`<span>${LEFT[k]}</span><i>Done?</i>`)}</button>`).join('')}<p class="meta">Done now? Tap the flag and take a picture.</p>${wasUp(j)}${j.c.n?`<button class="big line" data-a="call">${I.call}Ring ${esc(j.c.n)}</button>`:''}</div>`:j.st>=1?`<div class="flags"><span class="clear">No flags${l.length?'':'. All installed'}.</span>${wasUp(j)}</div>`:''}
+${l.length?`<div class="leftbox"><b>Left to do</b><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+${noteBox(j0)}
+<section class="sec" style="gap:0"><h2>Drawings and files</h2>${j.files.map((f,i)=>`<button class="file" data-a="file" data-i="${i}"><i>${f.k?svg(f.k):f.img?`<img src="${f.url}" alt="">`:'PDF'}</i><span>${esc(f.t)}</span><em class="${f.x==='PDF'?'pdf':''}">${f.x}</em></button>`).join('')||'<p class="meta" style="margin-top:6px">No drawings yet.</p>'}${b?addFiles(j):j.files.some(isAir)?'':'<p class="miss" style="margin-top:8px">No airflow design yet</p>'}</section>`:`${days.flatMap(n=>[...new Set(j.p.filter(x=>x.ago===n).map(x=>x.who))].map(w=>[n,w])).map(([n,w])=>{const p=j.p.filter(x=>x.ago===n&&x.who===w);return `<div class="day"><b>${n?dayAgo(n):'Today'}</b>${PC[p[0].who]?pp(p[0].who):`<span>by ${esc(p[0].who)}</span>`}</div><div class="grid">${p.map(x=>`<button class="cell" data-a="view" data-id="${x.id}" aria-label="Open photo">${x.v&&!x.url?pic(x)+'<span class="v">Video</span>':x.v?`<video src="${x.url}#t=0.1" muted playsinline></video><span class="v">Video</span>`:pic(x)}</button>`).join('')}</div>`}).join('')||'<p class="empty">No photos yet.</p>'}
+${b?`<div class="two"><button class="big line" data-a="cam">${I.cam}Photo</button><button class="big line" data-a="cam" data-v="1">${I.vid}Video</button></div>`:''}<button class="link" data-f="fPick">Add ones already on my phone</button>`}</main>`,
+b?tabs('jobs'):`<div class="act tri"><button class="big" data-a="cam">${I.cam}Photo</button><button class="big" data-a="cam" data-v="1">${I.vid}Video</button><button class="big green" data-go="finish-${j.id}">${I.tick}Finish up</button></div>`]},
+finish:j=>[`<header class="s${j.st}">${top('job-'+j.id,'Job '+num(j))}<h1>Before you leave</h1><p>${esc(nm(j))}</p></header><main>
+${Q.map(([k,t,s])=>{const p=j.p.filter(x=>x.q===k),a=j.ck[k],du=k==='ducts',ok=du?p.length>=15:a==='y'&&p.length>0,need=!du&&a==='y'&&!p.length;return `<section id="q_${k}" class="q ${ok?'done':need?'need':a==='n'?'no':''}"><h2>${t}<small>${du?`${p.length} taken. ${p.length>=30?'That’s all 30.':ok?'That’s enough, you can add more.':`At least ${15-p.length} more to go.`}`:need?'<b>Now take the picture to prove it.</b>':ok?'Done, with picture.':a==='n'&&FL[k]?flag(k,FL[k][1]+' flag goes up'):s}</small></h2>${du?`<div class="prog"><i style="width:${Math.min(100,p.length/30*100)}%"></i><u></u></div><div class="mk"><span>15 needed</span><span>30</span></div>`:`<div class="yn"><button class="y" data-a="ans" data-q="${k}" data-v="y" aria-pressed="${a==='y'}">Yes</button><button class="x" data-a="ans" data-q="${k}" data-v="n" aria-pressed="${a==='n'}">Not yet</button></div>`}<div class="ph">${p.slice(0,3).map(x=>`<button class="cell" data-a="view" data-id="${x.id}" aria-label="Open photo">${pic(x)}</button>`).join('')}${du&&p.length>=30?'':`<button class="add" data-a="cam" data-q="${k}">${I.cam}${du?'Add photos':'Add photo'}</button>`}</div></section>`}).join('')}
+<div><label for="left">Anything left to do, or special notes?</label><textarea class="txt" id="left" placeholder="For the next visit">${esc(j.left)}</textarea></div>
+<h2>What’s finished on this job?</h2><div class="stg">${ST.map((s,i)=>`<button class="s${i}" data-a="stage" data-k="${i}" aria-pressed="${j.st===i}">${['First fix not finished yet','First fix done','Second fix done, not commissioned','Complete and commissioned'][i]}</button>`).join('')}</div></main>`,
+`<div class="act"><button class="big green" data-a="fin">${I.tick}Save and finish</button></div>`],
+site:x=>{const b=role==='b',keyed=x.key||kp(x).length,u=units(x);return [`<header class="site">${top(b?'jobs':'find',b?'Jobs':'All jobs',b?`<button data-go="edit-${x.id}"><u>Change details</u></button>`:'')}<span class="pill">Building site</span><h1 class="num">${x.id}</h1><p class="addr">${esc(x.a)}</p></header><main style="padding-top:0"><div class="tiles"><a href="${esc(drive(x))}" target="_blank" rel="noopener">${I.pin}Drive</a>${noKey(x.key)?'':`<button data-a="key">${I.key}${role==='b'&&!keyed?'Add key':'Key'}</button>`}<button data-a="call">${I.call}Contact</button></div>${noteBox(x)}<section class="sec" style="border:0;padding-top:4px"><h2>Blocks and houses</h2>${colours}${u.filter(j=>j.st<3).map(ur).join('')}${u.some(j=>j.st===3)?`<h2>Complete (${u.filter(j=>j.st===3).length})</h2>${u.filter(j=>j.st===3).map(ur).join('')}`:''}${u.length?'':'<p class="empty">No houses yet. Add the first one.</p>'}</section><section class="sec" style="gap:0"><h2>Drawings for the whole site</h2>${x.files.map((f,i)=>`<button class="file" data-a="file" data-i="${i}"><i>${f.k?svg(f.k):f.img?`<img src="${f.url}" alt="">`:'PDF'}</i><span>${esc(f.t)}</span><em class="${f.x==='PDF'?'pdf':''}">${f.x}</em></button>`).join('')||'<p class="meta">No drawings yet.</p>'}${b?addFiles(x):''}</section></main>`,b?`<div class="act"><button class="big" data-go="house-${x.id}">${I.plus}Add a block or house</button></div>${tabs('jobs')}`:tabs('find')]},
+house:j=>{const x=j.site?site(j.site):j;form??=j.site?{sub:j.sub,note:j.note}:{};const f=(k,l,h)=>`<div><label for="e_${k}">${l}</label><input class="txt" id="e_${k}" data-e="${k}" autocomplete="off" placeholder="${h}" value="${esc(form[k])}"></div>`;return [`<header class="site">${top((j.site?'job-':'site-')+j.id,j.site?'Back':x.id)}<h1>${j.site?'Change this house':'Add a block or house'}</h1><p>${x.id}, ${esc(x.a)}</p></header><main><form id="hf">${j.site?f('sub','Name','Block 27, House 17'):f('block','Block','27')+f('house','House or apartment number','17')+'<p class="meta" style="margin-top:-8px">Every house is its own job. To add a few at once, type 18 and 19, or 18 to 25.</p>'+f('stage','Stage or road, if you need it','Stage 1')+'<p class="note" id="newno" role="status"></p>'}<div><label for="e_note">Notes for this house only</label><textarea class="txt" id="e_note" data-e="note">${esc(form.note)}</textarea></div><p id="err" role="alert" class="miss" hidden></p><button class="big">Save</button><p class="meta">The contact, location and key come from ${x.id}. You don’t type them again.</p></form></main>`,tabs('jobs')]},
+edit:j=>{form??=j?{key0:j.id,id:j.id,a:j.a,eir:j.eir,kind:site(j.id)?'Site':j.kind,n:j.c.n,r:j.c.r,p:j.c.p,key:j.key,note:j.note}:{key0:'',kind:'One-off'};const f=(k,l,h,x='')=>`<div><label for="e_${k}">${l}</label><input class="txt" id="e_${k}" data-e="${k}" autocomplete="off" placeholder="${h}" value="${esc(form[k])}" ${x}></div>`;
+return [`<header>${top(j?(site(j.id)?'site-':'job-')+j.id:'jobs',j?j.id:'Jobs')}<h1>${j?'Change job '+j.id:'Add a job'}</h1></header><main><form id="ed">${j?'':`<div class="seg">${['One-off','Site'].map(k=>`<button type="button" data-a="kind" data-k="${k}" aria-pressed="${form.kind===k}">${k==='Site'?'Building site (BS)':'One-off'}</button>`).join('')}</div>${f('id',form.kind==='Site'?'Number after BS':'Job number',form.kind==='Site'?'302':'2425','inputmode="numeric"')}`}${f('a',form.kind==='Site'?'Site name and town':'Address',form.kind==='Site'?'Sample Meadows, Kilcoole':'Number, street, town')}${f('eir',form.kind==='Site'?'One location for the whole site':'Eircode or Google Maps link',form.kind==='Site'?'Eircode or Google Maps link':'Type or paste it here')}${form.kind==='Site'?'<p class="meta" style="margin-top:-8px">The car park, the site office or the block. Every house uses this one.</p>':''}<p class="meta" id="where" role="status" style="margin-top:-8px">${esc(where(form.eir))}</p>${f('key','Key or padlock','Padlock number, or where the key is')}<p class="meta" style="margin-top:-8px">Only if needed. Type NA and the Key button goes away. For a picture, save first, then press Key.</p>${f('n','Who to ring','Name')}${f('r','Who are they?','Builder, foreman, owner')}${f('p','Their phone number','','inputmode="tel"')}<div><label for="e_note">Special notes</label><textarea class="txt" id="e_note" data-e="note">${esc(form.note)}</textarea></div><p id="err" role="alert" class="miss" hidden></p><button class="big">Save the job</button><p class="meta">${j?'Everyone sees the change straight away.':form.kind==='Site'?'After you save, you add the blocks and houses.':'After you save, you can add drawings and photos.'}</p></form></main>`,tabs(j?'jobs':'edit')]}};
+const dayAgo=n=>n===1?'Yesterday':date(-n).toLocaleDateString('en-IE',{day:'numeric',month:'long'});
+const split=()=>{const [n,i]=route.split('-');return [n,job(i)||site(i)]};
+const notes=()=>`<h2>What we guessed on this screen</h2><p>Tell me which of these are wrong. All jobs and names are made up.</p><ul class="notes">${GUESS[split()[0]].map(t=>`<li>${t}</li>`).join('')}</ul><p class="meta">This is only for trying out. What you add is gone when the page closes.</p>`;
+const draw=()=>{let [n,j]=split();if(!V[n]||(/^(job|finish|site|house)$/.test(n)&&!j)||(n==='job'&&!('ck' in j))){route=n='start'}const [a,b]=V[n](j);$('screen').innerHTML=a;$('foot').innerHTML=b;if($('q'))$('q').value=q;$('side').innerHTML=notes();newNo()};
+const newNo=()=>{const e=$('newno');if(!e)return;const id=split()[1].id,b=mkSubs(k=>(form[k]||'').trim());e.innerHTML=b.length>1?`<b>This makes ${b.length} jobs:</b>${b.map(x=>brk(code(id,x))).join('<br>')}`:'<b>Job number</b>'+(b.length?brk(code(id,b[0])):'For example '+brk(id+'_BLK27_17'))};
+const close=()=>{$('over').innerHTML='';sheet=null};
+const go=r=>{ned=null;jt='j';const [n]=r.split('-'),[o]=split();if(n==='job'&&/^(plan|jobs|today|find|site)$/.test(o))from=route;if(/^(plan|jobs|edit|house)$/.test(n))role='b';if(/^(today|find|finish)$/.test(n))role='i';if(!/edit|house/.test(n)||r!==route)form=null;if(!/job|find|site/.test(n))q='';close();route=r;draw();$('screen').scrollTop=0;try{if(location.hash.slice(1)!==r)location.hash=r}catch{}};
+addEventListener('hashchange',()=>{const r=location.hash.slice(1)||'start';if(r!==route)go(r)});
+const open=(h)=>{$('over').innerHTML=`<div class="over shade" data-a="close"><div class="sheet" role="dialog" aria-modal="true">${h}</div></div>`;$('over').querySelector('.sheet button')?.focus({preventScroll:true})};
+const ok='<button class="big" data-a="close">Close</button>';
+const saved=(h,p,b,w)=>{$('over').innerHTML=`<div class="over ${w?'warn':''}" id="saved" role="dialog" aria-modal="true"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff"/>${w?'<path d="M50 24v32M50 73v1" stroke="#b3141b" stroke-width="12" stroke-linecap="round"/>':'<path d="M28 52l15 15 30-33" fill="none" stroke="#0a7138" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'}</svg><h1>${h}</h1><p>${p}</p>${b}</div>`;$('over').querySelector('.big').focus({preventScroll:true})};
+const add=(items,tag)=>{close();if(cam?.old){const o=cam.old,i=o.l.indexOf(o.x);if(i>=0)o.l.splice(i,1)}const fk=cam?.flag;cam=null;const [n,j]=split();if(fk&&items.some(x=>!x.v))flagDown(j,fk);items.forEach(x=>Object.assign(x,{id:++uid,ago:0,q:tag||'',who:role==='b'?'the boss':me}));j.p.unshift(...items);if(n==='job'&&!fk)jt='p';const y=$('screen').scrollTop;draw();$('screen').scrollTop=y;
+if(n==='job'){const c=items.length;saved('Saved',`${c} ${c===1?'picture':'pictures'} saved to job <b>${num(j)}</b><br>${esc(nm(j))}`,`${role==='i'?`<button class="big" data-f="fPhoto">${I.cam}Take another</button>`:''}<button class="big ${role==='i'?'ghost':''}" data-a="close">Done</button>`)}};
+const people=i=>{const t=plan[d].t;sheet=['p',i];open(`<h2>Who is on team ${t[i].n}?</h2><div class="chips">${CREW.map(w=>{const o=t.find(x=>x.who.includes(w));return `<button data-a="tog" style="--p:${PC[w][0]}" data-w="${w}" aria-pressed="${o===t[i]}">${w}<small>${o===t[i]?'On this team':o?'Now on team '+o.n:'Free'}${w===SUP?', supervisor':''}</small></button>`}).join('')}</div><button class="big" data-a="close">Done</button>${t.length>1?`<button class="link" data-a="offteam">Remove team ${t[i].n} for this day</button>`:''}`)};
+const freeL=()=>[...'123456789'].find(l=>!plan[d].t.some(x=>x.n===l))||'';
+const jl=()=>match(tq,jobs.filter(j=>(tq||j.st<3)&&!plan[d].t[sheet[1]].jobs.includes(j.id))).map(j=>row(j,`data-a="setjob" data-k="${j.id}"`)).join('')||'<p class="empty">No job with that number.</p>';
+const complete=()=>{const j=split()[1];j.on=1;saved(j.st?ST[j.st]:'Saved for the next day',`Job <b>${num(j)}</b>${j.sub?', '+esc(j.sub):''} is saved. ${lefts(j).length?things(lefts(j).length)+'.':''}</p>${flags(j).length?`<p style="background:#fff;border-radius:12px;padding:10px 14px">${flags(j).map(k=>flag(k,LEFT[k])).join('<br>')}</p>`:`<p>No flags${lefts(j).length?'':'. All installed'}.</p>`}<p>`,`<button class="big" data-go="today">Done</button>`)};
+let cam=null;
+const camK=()=>cam.key?'lock':({unit:'unit',drain:'drain',panel:'panel',vent:'vent',ducts:['duct','manifold'][cam.n%2]})[cam.q]||['duct','manifold','unit'][cam.n%3];
+const camFull=()=>!cam.v&&!cam.old&&cam.q==='ducts'&&ducts(split()[1])>=30;
+const drawCam=()=>{const j=split()[1],l=cam.n?(cam.key?kh().keyP.at(-1):j.p[0]):0;$('over').innerHTML=`<div class="over" id="cam" role="dialog" aria-modal="true" aria-label="Camera"><div class="bar"><span><b>Job ${num(j)}</b>${esc(cam.key?'Picture of the key or padlock':cam.q&&!cam.v?Q.find(x=>x[0]===cam.q)[1]:nm(j))}</span><button data-a="camdone">Done</button></div><div class="see">${svg(camK())}${cam.rec?'<span class="rec">Recording</span>':''}<span class="tag" role="status">${cam.rec?'Press again to stop':camFull()?'That’s all 30. Press Done.':cam.n?(cam.flag&&j.ck[cam.flag]==='y'?'✓ Saved. The flag is down.':'✓ Saved to the job. Not kept on your phone.'):cam.old?'The new one takes the place of the old one.':'Goes straight to the job, not your phone.'}</span></div><div class="ctl"><span class="last">${l?svg(l.k):''}</span><button class="shot ${cam.v?'v':''} ${cam.rec?'on':''}" id="shot" data-a="shoot" aria-label="${cam.rec?'Stop':cam.v?'Start video':'Take photo'}" ${camFull()?'disabled':''}></button><span class="num">${cam.q==='ducts'&&!cam.v?ducts(j)+' of 30':cam.n?cam.n+' taken':''}</span></div><div class="mode" ${cam.key?'hidden':''}>${[['0','Photo'],['1','Video']].map(([k,t])=>`<button data-a="mode" data-k="${k}" aria-pressed="${cam.v===(k==='1')}">${t}</button>`).join('')}</div><button class="real" data-f="${cam.v?'fVideo':'fPhoto'}" data-q="${cam.key?'key':cam.v?'':cam.q}">This is an example picture. Try my real camera</button></div>`;$('shot').focus({preventScroll:true})};
+let tag='',seen='',pick=null;
+const A={
+notes(){open(notes()+ok)},close(){const p=sheet;cam=null;close();if(p)keep()},
+inst(){role='i';go('today')},boss(){role='b';d=1;go('plan')},
+who(){open(`<h2>Who are you?</h2><div class="chips">${CREW.map(w=>`<button data-a="me" style="--p:${PC[w][0]}" data-w="${w}" aria-pressed="${w===me}">${w}</button>`).join('')}</div>`)},
+me(b){me=b.dataset.w;close();draw()},
+done(b){done=b.dataset.k==='1';draw()},jt(b){jt=b.dataset.k;draw()},day(b){d=+b.dataset.k;old=null;draw()},
+people(b){people(+b.dataset.i)},
+addteam(){const n=freeL();if(!n)return;const t=plan[d].t;t.push(T(n,[]));t.sort((a,b)=>a.n<b.n?-1:1);keep();people(t.findIndex(x=>x.n===n))},
+offteam(){plan[d].t.splice(sheet[1],1);close();keep()},
+tog(b){const w=b.dataset.w,t=plan[d].t,x=t[sheet[1]],on=x.who.includes(w);t.forEach(y=>y.who=y.who.filter(v=>v!==w));if(!on)x.who.push(w);old=null;people(sheet[1])},
+pickjob(b){const i=+b.dataset.i,k=+b.dataset.k,x=plan[d].t[i],cur=x.jobs[k];sheet=['j',i,k];tq='';const o=d?[...new Set(plan[d-1].t.flatMap(t=>t.jobs))].filter(id=>again(d,id)&&!x.jobs.includes(id)):[];open(`<h2>${cur?'Change this job':k?'Another job for team '+x.n:'Which job for team '+x.n+'?'}</h2>${cur?`<p><b>${brk(num(job(cur)))}</b>, team ${x.n}</p><button class="big line" data-a="offjob">Take this job off the team</button><b>Or pick a different job</b>`:''}<input class="txt no" id="tq" inputmode="search" autocomplete="off" aria-label="Job number" placeholder="Job number">${o.length?`<b>Finish one started the day before</b>${o.map(id=>row(job(id),`data-a="setjob" data-k="${id}"`)).join('')}<b>Or any other job</b>`:''}<div id="tl" style="display:grid;gap:10px">${jl()}</div>`)},
+offjob(){plan[d].t[sheet[1]].jobs.splice(sheet[2],1);old=null;close();draw()},
+setjob(b){plan[d].t[sheet[1]].jobs[sheet[2]]=b.dataset.k;old=null;close();draw()},
+crew(){if(old){plan[d].t=JSON.parse(old);old=null}else{old=JSON.stringify(plan[d].t);plan[d].t=[T('1',[...CREW],...plan[d].t[0].jobs.slice(0,1))]}draw()},
+send(){const t=plan[d].t.filter(x=>x.who.length||x.jobs.length),bad=t.find(x=>!x.jobs.length||!x.who.length);if(!t.length||bad)return open(`<h2>${bad?`Team ${bad.n} has no ${bad.jobs.length?'people':'job'} yet`:'The plan is empty'}</h2><p>${bad?(bad.jobs.length?'Pick who goes, then send.':'Pick a job number for them, or move them to another team. Then send.'):'Pick people and a job first.'}</p>${ok}`);
+const re=!!plan[d].sent,hit=buzz();chg=re;plan[d].sent=JSON.stringify(plan[d].t);seen=t.flatMap(x=>x.who).find(w=>hit.includes(w));hit.forEach(w=>ack[d][w]={});if(re)hit.forEach(w=>(news[w]??={})[d]=1);draw();
+if(re)return saved('Changes sent',hit.length?`${texts?'A buzz and a text went only to:':'Only these phones buzz:'}</p><div class="pps" style="justify-content:center;background:#fff;border-radius:12px;padding:12px;flex:none">${hit.map(pp).join('')}</div><p>${hit.length<CREW.length?'Nobody else is disturbed.':''}`:'Nobody’s team or job is different, so nobody gets a message.','<button class="big" data-a="close">Done</button>'+(seen?`<button class="big ghost" data-a="see">See what ${seen} sees</button>${texts?'<button class="link w" data-a="sms">Read the text message</button>':''}`:''));
+saved('Plan sent',t.map(x=>`Team ${x.n}: ${x.who.join(', ')}${x.jobs.map(id=>`<br><b>${brk(num(job(id)))}</b>`).join('')}`).join('<br>')+`<br><br>Everyone gets a buzz${texts?' and a text':''}. Their names get a tick when they press OK.`,'<button class="big" data-a="close">Done</button><button class="big ghost" data-a="see">See what an installer sees</button>'+(texts?'<button class="link w" data-a="sms">Read the text message</button>':''))},
+sms(){open(`<h2>Text message to ${seen}</h2><p class="sms">${esc(sms(seen))}</p><p class="meta">A normal text, so it comes even with no internet, as long as the phone has signal. For the pin, key and drawings they open the app.</p>${ok}`)},
+acks(){const l=CREW.filter(w=>ack[d][w]),un=l.filter(w=>!ack[d][w].k);open(`<h2>Who saw the plan for ${d<2?dn(d).toLowerCase():dn(d)}?</h2><ul class="pl">${l.map(w=>{const a=ack[d][w];return `<li>${ps(w)}<em class="n${a.k?2:a.o?1:0}">${a.k?'Pressed OK at '+a.k:a.o?'Opened at '+a.o+', no OK yet':'Not opened yet'}</em></li>`}).join('')}</ul>${un.length?`<button class="big" data-a="nudge">${I.send}Send it again to ${un.length===1?un[0]:'these '+un.length}</button>`:''}<button class="big line" data-a="close">Close</button>`)},
+nudge(){const un=CREW.filter(w=>ack[d][w]&&!ack[d][w].k);open(`<h2>Sent again</h2><p>${texts?'A buzz and a text':'A buzz'} went to ${un.join(', ').replace(/, ([^,]*)$/,' and $1')}.</p>${ok}`)},
+texts(){texts=!texts;keep()},
+see(){me=seen||plan[d].t.find(x=>x.who.length).who[0];go('today')},
+ask(){open(`<h2>Delete ${esc(pick.n)}?</h2>${pick.site?'<p>It goes from every house on this building site.</p>':''}<button class="big red" data-a="del">Yes, delete it</button><button class="big line" data-a="close">No, keep it</button>`)},
+del(){pick.i=pick.l.indexOf(pick.x);if(pick.i>=0)pick.l.splice(pick.i,1);pick.fd=split()[1].fd?.[pick.x.q];reflag(pick.x.q);keep();open('<h2>Deleted</h2><button class="big" data-a="close">Done</button><button class="link" data-a="undel">Wrong one? Put it back</button>')},
+undel(){pick.l.splice(pick.i,0,pick.x);if(pick.fd){const j=split()[1];j.ck[pick.x.q]='y';j.fd[pick.x.q]=pick.fd}close();keep()},
+again(){cam={q:pick.x.q||'',v:!!pick.x.v,n:0,rec:0,old:pick};close();sheet=['c'];drawCam()},
+gotit(){toOk().forEach(n=>ack[n][me].k=clock());delete news[me];draw()},
+key(){const o=kh(),b=role==='b',p=o.keyP||[],bs=o.id.startsWith('BS');sheet=['k'];open(`<h2>Key or padlock</h2>${bs?`<p class="meta">For all of ${o.id}. Every house has the same.</p>`:''}${b?`<div><label for="ktxt">Padlock number, or where the key is</label><input class="txt" id="ktxt" autocomplete="off" placeholder="Such as 1234, side gate" value="${esc(o.key)}"></div>`:o.key?`<p style="font-size:24px;font-weight:800;line-height:1.25">${esc(o.key)}</p>`:p.length?'':'<p>Nothing added yet. Ask the boss.</p>'}${p.map((x,i)=>`<div class="full" style="aspect-ratio:4/3">${pic(x)}</div>${b?`<button class="link" style="color:var(--bad)" data-a="keydel" data-i="${i}">Delete this picture</button>`:''}`).join('')}${b?`<div class="two"><button class="big line" data-a="keycam">${I.cam}Take a picture</button><button class="big line" data-f="fPick" data-q="key">${I.plus}From my phone</button></div><button class="big" data-a="close">Save</button><button class="link" data-a="nokey">No key needed (NA). Hide this button</button>`:ok}`)},
+nokey(){kh().key='NA';A.close()},
+keycam(){cam={q:'',key:1,v:false,n:0,rec:0};drawCam()},
+camdone(){if(cam?.key){cam=null;A.key()}else A.close()},
+keydel(b){const l=kh().keyP,i=+b.dataset.i,x=l[i];l.splice(i,1);A.key();$('over').querySelector('.sheet').insertAdjacentHTML('beforeend','<button class="link" id="kback">Deleted by mistake? Put it back</button>');$('kback').addEventListener('click',()=>{l.splice(i,0,x);A.key()})},
+call(){const j=info(split()[1]);open(j.c.p||j.c.n?`<h2>${esc(j.c.n)}</h2><p>${esc(j.c.r)}</p><p class="huge">${esc(j.c.p)}</p><p class="meta">In the real app, one press rings them.</p>${ok}`:`<h2>No contact added yet</h2>${ok}`)},
+file(b){const f=info(split()[1]).files[b.dataset.i];open(`<h2>${esc(f.t)}</h2>${f.k?`<div class="full">${svg(f.k,'meet')}</div>`:f.img?`<div class="full"><img src="${f.url}" alt=""></div>`:'<p>The PDF is on this job. In the real app it opens here.</p>'}${ok}${role==='b'?'<button class="del" data-a="ask">Delete this file</button>':''}`);pick={l:[split()[1],site(split()[1].site)].filter(Boolean).map(o=>o.files).find(l=>l.includes(f)),x:f,n:f.t,site:site(split()[1].site)?.files.includes(f)||!('ck' in split()[1])}},
+view(b){const x=split()[1].p.find(x=>x.id==b.dataset.id);open(`<div class="full">${pic(x,'meet')}</div><p>${x.ago?dayAgo(x.ago):'Today'}, taken by ${esc(x.who)}</p>${ok}${role==='b'||x.who===me?`<button class="big line" data-a="again">${x.v?I.vid:I.cam}Take it again</button><button class="del" data-a="ask">Delete this ${x.v?'video':'photo'}</button>`:''}`);pick={l:split()[1].p,x,n:x.v?'this video':'this photo'}},
+note(){ned=split()[1].note||'';keep();const t=$('ntxt');t.focus();t.setSelectionRange(ned.length,ned.length);t.closest('.note').scrollIntoView({block:'nearest'})},
+noteok(){const j=split()[1],t=ned.trim();if(t!==(j.note||'')){j.note=t;j.nw=role==='b'?'the boss':me}ned=null;keep()},noteno(){ned=null;keep()},
+flagq(b){const k=b.dataset.k;sheet=['f',k];open(`<h2>${Q.find(x=>x[0]===k)[1]}</h2><div>${flag(k,LEFT[k])}</div><p>Take a picture to show it’s done. Then the flag comes down.</p><button class="big" data-a="flagcam">${I.cam}Done, take the picture</button><button class="link" data-a="close">Not yet, leave the flag up</button>`)},
+flagup(b){const j=split()[1],k=b.dataset.k;j.ck[k]='n';delete j.fd[k];close();keep()},
+flagcam(){const k=sheet[1];cam={q:k,v:false,n:0,rec:0,flag:k};sheet=['c'];drawCam()},
+cam(b){cam={q:b.dataset.q||'',v:!!b.dataset.v,n:0,rec:0};sheet=['c'];drawCam()},
+mode(b){if(!cam.rec){cam.v=b.dataset.k==='1';drawCam()}},
+shoot(){const j=split()[1];if(cam.v&&!cam.rec){cam.rec=1;return drawCam()}cam.rec=0;if(cam.key){(kh().keyP??=[]).push({id:++uid,k:'lock'});cam.n++;return drawCam()}j.p.unshift({id:++uid,k:camK(),v:cam.v,ago:0,q:cam.v?'':cam.q,who:role==='b'?'the boss':me});cam.n++;if(route.startsWith('job')&&!cam.flag)jt='p';if(cam.flag&&!cam.v)flagDown(j,cam.flag);if(cam.old){const o=cam.old,i=o.l.indexOf(o.x);if(i>=0)o.l.splice(i,1);cam.old=null}drawCam()},
+ans(b){const j=split()[1],{q:k,v}=b.dataset;j.ck[k]=j.ck[k]===v?'':v;if(j.fd)delete j.fd[k];keep()},
+stage(b){split()[1].st=+b.dataset.k;keep()},
+fin(){const j=split()[1],un=Q.filter(([k])=>k!=='ducts'&&(!j.ck[k]||(j.ck[k]==='y'&&!j.p.some(x=>x.q===k))));if(un.length)return saved('Not finished yet',un.map(x=>x[1]+(j.ck[x[0]]?' <b>Picture missing</b>':' <b>Not answered</b>')).join('<br>'),`<button class="big" data-a="goq" data-q="${un[0][0]}">Go back</button>`,1);const up=flags(j);if(j.st===3&&up.length)return saved('Not complete yet',up.map(k=>LEFT[k]).join('<br>')+'<br><br>A job can’t be complete until these are done.','<button class="big" data-a="close">Go back</button>',1);if(j.st>=1&&j.ck.vent!=='y')return saved('Roof vent not connected?',j.ck.vent==='n'?'You said the tile or slate vent is not connected yet.':'You didn’t answer the tile or slate vent question.','<button class="big" data-a="close">Go back and check</button><button class="big ghost" data-a="force">It’s not connected. Save anyway</button>',1);complete()},
+goq(b){close();$('q_'+b.dataset.q).scrollIntoView({block:'start'})},
+force(){split()[1].ck.vent='n';draw();complete()},
+kind(b){form.kind=b.dataset.k;keep()}};
+/* the frame is an iPhone 17 Pro, 402 by 874 points; it shrinks as one piece so the shape never changes */
+const fit=()=>{$('phone').style.zoom=innerWidth<600?'':Math.min(1,(innerHeight-(innerWidth<960?86:44))/874)};fit();addEventListener('resize',fit);
+const keep=()=>{const y=$('screen').scrollTop;draw();$('screen').scrollTop=y};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-a],[data-f]');if(!b||(b.classList.contains('shade')&&e.target!==b))return;
+if(b.dataset.go)go(b.dataset.go);else if(b.dataset.f){tag=b.dataset.q||'';$(b.dataset.f).click()}else A[b.dataset.a](b)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')A.close()});
+for(const f of ['fPhoto','fVideo','fPick'])$(f).addEventListener('change',e=>{const l=[...e.target.files].filter(x=>/^(image|video)\//.test(x.type)).map(x=>({url:URL.createObjectURL(x),v:x.type.startsWith('video')}));e.target.value='';if(l.length&&tag==='key'){cam=null;(kh().keyP??=[]).push(...l.map(x=>({...x,id:++uid})));A.key()}else if(l.length)add(l,tag)});
+$('fFile').addEventListener('change',e=>{const j=split()[1];for(const x of e.target.files){const img=x.type.startsWith('image/');j.files.unshift({t:tag==='air'?'Airflow design':x.name,img,url:URL.createObjectURL(x),x:img?'Picture':'PDF'})}tag='';e.target.value='';keep()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value.trim();$('res').innerHTML=list();if($('sg'))$('sg').hidden=!!q}if(t.id==='tq'){tq=t.value.trim();$('tl').innerHTML=jl()}if(t.id==='ktxt')kh().key=t.value.trimStart();if(t.id==='ntxt')ned=t.value;if(t.id==='left')split()[1].left=t.value.trim();if(t.dataset.e){form[t.dataset.e]=t.value;newNo();if(t.dataset.e==='eir')$('where').textContent=where(t.value);$('err').hidden=true}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=form,s=k=>(f[k]||'').trim();
+if(e.target.id==='hf'){const h=split()[1];if(h.site){if(s('sub'))h.sub=s('sub');h.note=s('note');return go('job-'+h.id)}const subs=mkSubs(s);if(!subs.length){$('err').textContent='Type a block or a house number first.';$('err').hidden=false;return}
+const dup=subs.find(x=>units(h).some(u=>num(u)===code(h.id,x)));if(dup){$('err').textContent=code(h.id,dup)+' is already there.';$('err').hidden=false;return}
+for(const sub of subs)jobs.push({id:h.id+'_'+(Math.max(0,...units(h).map(u=>+u.id.split('_')[1]))+1),site:h.id,sub,a:h.a,st:0,note:s('note'),files:[],ck:{},left:'',p:[]});return go('site-'+h.id)}
+const id=f.key0||(f.kind==='Site'?'BS':'')+s('id').replace(/^bs\s*/i,''),er=!/^(BS)?\d+$/.test(id)?'Type the job number first, numbers only.':!f.key0&&(job(id)||site(id))?`Job ${id} is already there.`:!s('a')?'Type the address first.':'';if(er){$('err').textContent=er;$('err').hidden=false;return}
+const st=f.kind==='Site'||site(id);let j=job(id)||site(id);if(!j&&st){j={id,files:[]};sites.push(j)}if(!j){j=J(id,'','','',0,{},'','',[],{},'',[]);jobs.push(j)}Object.assign(j,{a:s('a'),eir:s('eir'),kind:f.kind,key:s('key'),note:s('note'),c:{n:s('n'),r:s('r'),p:s('p')}});units(j).forEach(u=>u.a=j.a);from='jobs';go((st?'site-':'job-')+id)});
+const start=s=>{if(s.jobs&&s.sites){const ex=job('2415');sites=s.sites;/* an open page keeps its old examples: refresh this one when it changed */const up=t=>t.map(({job:o,...y})=>{const k='ABCDEFGHI'.indexOf(y.n),x=k<0?y:{...y,n:String(k+1)};return x.jobs?x:{...x,jobs:o==='BS301_2'?[o,'BS301_6']:o?[o]:[]}}),fresh=['BS301_2','BS301_5','BS301_6'].map(job);jobs=s.v>=2?s.jobs:s.jobs.map(j=>j.id==='2415'?ex:j);if(!(s.v>=3)){jobs=jobs.filter(j=>j.id!=='BS301_6'||!/House 19$/.test(j.sub)).flatMap(j=>j.id==='BS301_2'?[fresh[0],fresh[2]]:j.id==='BS301_5'?fresh[1]:j.id==='BS301_6'?{...j,id:'BS301_'+(90+ ++uid)}:j)}plan=s.plan.map(p=>({...p,t:up(p.t),sent:p.sent&&JSON.stringify(up(JSON.parse(p.sent)))}));ack=s.ack||seenAll(plan);me=s.me;news=s.news||{};texts=s.texts!==false;role=s.role;d=s.d;form=s.form;uid=s.uid;q=s.q}route=location.hash.slice(1)||s.route||'start';if(/^(plan|jobs|edit|house)/.test(route))role='b';draw()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:3,texts,ack,news,sites:sites.map(x=>({...x,keyP:(x.keyP||[]).filter(k=>!k.url),files:x.files.filter(f=>!f.url)})),jobs:jobs.map(j=>({...j,keyP:(j.keyP||[]).filter(k=>!k.url),p:j.p.filter(x=>!x.url),files:j.files.filter(f=>!f.url)})),plan,me,role,d,form,uid,q,route}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
